@@ -44,6 +44,12 @@ a{color:var(--accent)}
 .btn:hover{filter:brightness(1.05)}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:13px 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wafloat:hover{filter:brightness(1.05)}
+.wafloat:focus-visible{outline:3px solid #0c7a52;outline-offset:3px}
+.wafloat svg{width:22px;height:22px;fill:#fff}
 .hero{padding-top:64px;padding-bottom:40px}
 .hero .lead{margin-bottom:28px}
 .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
@@ -99,12 +105,20 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 </head>
 <body>
 
+<a class="wafloat" href="https://wa.me/972535238183?text=Hi%20SafeScreen%2C%20I%27d%20like%20to%20lock%20explicit%20sites%20off%20my%20devices." target="_blank" rel="noopener" aria-label="Message SafeScreen on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.06 1.6 5.82L2 22l4.4-1.15a9.9 9.9 0 0 0 5.64 1.72h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.5.05-.94.23-3.17-.66-2.67-1.05-4.38-3.77-4.51-3.95-.13-.18-1.08-1.43-1.08-2.73s.68-1.94.92-2.2c.24-.27.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.59.45.24.57.8 1.97.87 2.11.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.6-.14.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.64-.17 1.32z"/></svg>
+  WhatsApp us
+</a>
+
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Remote · Private · Real people, not an app</p>
     <h1>Lock explicit sites out of your life. We hold the key.</h1>
     <p class="lead">If you want to stop and willpower alone hasn't been enough, we lock explicit sites off every one of your devices, then hold the only password. It's not a program you download and manage yourself — a real person sets it up and looks after it with you, reachable any time, day or night. When the urge hits late, there is nothing to undo. That is what finally makes it stick.</p>
-    <a href="#start" class="btn">Start your lockout</a>
+    <div class="hero-cta">
+      <a href="#start" class="btn">Start your lockout</a>
+      <a class="btn alt" href="https://wa.me/972535238183?text=Hi%20SafeScreen%2C%20I%27d%20like%20to%20lock%20explicit%20sites%20off%20my%20devices." target="_blank" rel="noopener">Or message us on WhatsApp</a>
+    </div>
     <div class="trust">
       <span>Every device</span>
       <span>Any network</span>
@@ -200,7 +214,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> We hold the only key</li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Setup, upkeep &amp; support</li>
         </ul>
-        <a href="#start" class="btn">Start with Shield</a>
+        <a href="#start" class="btn" id="shieldBtn">Start with Shield</a>
       </div>
       <div class="card tier best">
         <span class="badge">Strongest</span>
@@ -214,7 +228,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Survives a factory reset</li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Truly no self-removal</li>
         </ul>
-        <a href="#start" class="btn">Get Sealed</a>
+        <a href="#start" class="btn" id="sealedBtn">Get Sealed</a>
       </div>
     </div>
   </div>
@@ -304,10 +318,22 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
    Leave both "" and the form still shows a thank-you but sends nothing.
 ------------------------------------------------------------------ */
 var BIZ = { whatsapp: "972535238183", email: "ari@goldenarchestates.com" };
+/* To get EVERY form submission emailed to you (even if the person never hits
+   send in WhatsApp): make a free form at formspree.io, then paste its endpoint
+   below, e.g. "https://formspree.io/f/abcwxyz". Leave "" to keep WhatsApp-only. */
+var FORM_ENDPOINT = "";
+/* Stripe Payment Links — paste yours to take payment right on the site.
+   Make them at dashboard.stripe.com > Payment Links; bundle the one-time setup
+   + the monthly for each plan. Leave "" and the buttons go to the contact form. */
+var STRIPE = { shield: "", sealed: "" };
 
 (function () {
   var form = document.getElementById("leadForm");
   var thanks = document.getElementById("thanks");
+  var shieldBtn = document.getElementById("shieldBtn");
+  var sealedBtn = document.getElementById("sealedBtn");
+  if (shieldBtn && STRIPE.shield) { shieldBtn.href = STRIPE.shield; shieldBtn.target = "_blank"; shieldBtn.rel = "noopener"; shieldBtn.textContent = "Start Shield — pay now"; }
+  if (sealedBtn && STRIPE.sealed) { sealedBtn.href = STRIPE.sealed; sealedBtn.target = "_blank"; sealedBtn.rel = "noopener"; sealedBtn.textContent = "Get Sealed — pay now"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = new FormData(form);
@@ -326,6 +352,21 @@ var BIZ = { whatsapp: "972535238183", email: "ari@goldenarchestates.com" };
       "Devices: " + ((f.get("devices") || "").toString().trim() || "-"),
       "Note: " + ((f.get("note") || "").toString().trim() || "-")
     ].join("\n");
+    if (FORM_ENDPOINT) {
+      try {
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Accept": "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: name, phone: phone,
+            email: (f.get("email") || "").toString().trim(),
+            plan: (f.get("plan") || "").toString().trim(),
+            devices: (f.get("devices") || "").toString().trim(),
+            note: (f.get("note") || "").toString().trim()
+          })
+        });
+      } catch (e) {}
+    }
     var sent = false;
     if (BIZ.whatsapp) {
       window.open("https://wa.me/" + BIZ.whatsapp + "?text=" + encodeURIComponent(body), "_blank");
