@@ -439,8 +439,8 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var thanks = document.getElementById("thanks");
   var shieldBtn = document.getElementById("shieldBtn");
   var sealedBtn = document.getElementById("sealedBtn");
-  if (shieldBtn && STRIPE.shield) { shieldBtn.href = STRIPE.shield; shieldBtn.target = "_blank"; shieldBtn.rel = "noopener"; shieldBtn.textContent = "Start Shield — pay now"; }
-  if (sealedBtn && STRIPE.sealed) { sealedBtn.href = STRIPE.sealed; sealedBtn.target = "_blank"; sealedBtn.rel = "noopener"; sealedBtn.textContent = "Get Sealed — pay now"; }
+  if (shieldBtn && STRIPE.shield) { shieldBtn.href = STRIPE.shield; shieldBtn.target = "_blank"; shieldBtn.rel = "noopener"; shieldBtn.textContent = "Start with Shield"; }
+  if (sealedBtn && STRIPE.sealed) { sealedBtn.href = STRIPE.sealed; sealedBtn.target = "_blank"; sealedBtn.rel = "noopener"; sealedBtn.textContent = "Get Sealed"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = new FormData(form);
