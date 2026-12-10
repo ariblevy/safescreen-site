@@ -106,6 +106,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .foot{text-align:center;color:var(--muted);font-size:14px;padding:40px 0}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
+.aiintake{max-width:640px;margin:0 auto 26px;text-align:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.aiintake p{color:var(--ink);font-size:15.5px;margin:0}
+.aiintake .aibtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.aiintake .aibtns .btn{width:auto}
+.aiintake-or{color:var(--muted);font-size:14px;margin-top:10px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -249,7 +254,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 <section class="band" id="start">
   <div class="wrap">
     <h2 class="center">Set up your focus space</h2>
-    <p class="lead center" style="margin-bottom:4px">No pressure, no pitch. Tell us a little and we'll find a time to talk, privately.</p>
+    <p class="lead center" style="margin-bottom:22px">No pressure, no pitch. Tell us a little and we'll find a time to talk, privately.</p>
+    <div class="aiintake">
+      <p><b>Not sure what you need? Let an AI help.</b> It'll ask you a few quick, private questions, then hand you a ready-made email to send us — so a real person can build your focus space right.</p>
+      <div class="aibtns">
+        <a href="#" id="aiClaudeBtn" class="btn" target="_blank" rel="noopener">Figure it out with Claude</a>
+        <a href="#" id="aiChatgptBtn" class="btn alt" target="_blank" rel="noopener">Or with ChatGPT</a>
+      </div>
+      <p class="aiintake-or">…or just leave your details below</p>
+    </div>
     <form class="formcard" id="leadForm" novalidate>
       <div class="field">
         <label for="name">Your name (or first name)</label>
@@ -304,6 +317,15 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var sealedBtn = document.getElementById("sealedBtn");
   if (shieldBtn && STRIPE.shield) { shieldBtn.href = STRIPE.shield; shieldBtn.target = "_blank"; shieldBtn.rel = "noopener"; shieldBtn.textContent = "Start with Shield"; }
   if (sealedBtn && STRIPE.sealed) { sealedBtn.href = STRIPE.sealed; sealedBtn.target = "_blank"; sealedBtn.rel = "noopener"; sealedBtn.textContent = "Get Sealed"; }
+
+  /* AI intake: open the visitor's own Claude/ChatGPT pre-loaded to interview them,
+     then hand them a one-tap email to BIZ.email. */
+  var AI_PROMPT = "You are a warm, focused intake assistant for SafeScreen, a service that remotely locks distracting and explicit content off someone's devices so they can concentrate on their work and income. A real person who knows the technology sets it up and holds the only key, so distractions simply aren't an option. I'm a visitor who's interested. Please ask me a few short questions, ONE AT A TIME, waiting for my reply between each: (1) what keeps pulling my focus online and what I want to protect my attention for; (2) which devices I use (iPhone, iPad, Android, Windows); (3) how strict I want it, either removable only by fully wiping the device, or sealed so even a factory reset can't remove it. Keep it brief and practical. When you have my answers, write a short, friendly email to SafeScreen summarizing what I need, and give it to me as a clickable markdown link labelled \"Send this to SafeScreen\" pointing to mailto:" + (BIZ.email || "ablevy96@gmail.com") + " with the subject \"SafeScreen enquiry\" and the summary as the body, so I can send it in one tap. Then let me know I can also message them on WhatsApp. Start now by greeting me and asking your first question.";
+  var claudeBtn = document.getElementById("aiClaudeBtn");
+  var chatgptBtn = document.getElementById("aiChatgptBtn");
+  if (claudeBtn) claudeBtn.href = "https://claude.ai/new?q=" + encodeURIComponent(AI_PROMPT);
+  if (chatgptBtn) chatgptBtn.href = "https://chatgpt.com/?q=" + encodeURIComponent(AI_PROMPT);
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = new FormData(form);
