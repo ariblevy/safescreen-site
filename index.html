@@ -441,7 +441,8 @@ var BIZ = { whatsapp: "972535238183", email: "ablevy96@gmail.com" };
 /* To get EVERY form submission emailed to you (even if the person never hits
    send in WhatsApp): make a free form at formspree.io, then paste its endpoint
    below, e.g. "https://formspree.io/f/abcwxyz". Leave "" to keep WhatsApp-only. */
-var FORM_ENDPOINT = "";
+var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+var WEB3_KEY = "43de274f-3d6c-4a56-be47-19f77c6a3af1";
 /* Stripe Payment Links — paste yours to take payment right on the site.
    Make them at dashboard.stripe.com > Payment Links; bundle the one-time setup
    + the monthly for each plan. Leave "" and the buttons go to the contact form. */
@@ -486,6 +487,8 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
           method: "POST",
           headers: { "Accept": "application/json", "Content-Type": "application/json" },
           body: JSON.stringify({
+            access_key: WEB3_KEY,
+            subject: "New SafeScreen enquiry from " + name,
             name: name, phone: phone,
             email: (f.get("email") || "").toString().trim(),
             plan: (f.get("plan") || "").toString().trim(),
@@ -588,6 +591,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   function acts(){
     form.style.display="none";
     var pk=plan==="Sealed"?"sealed":"shield";
+    try{ if(window.FORM_ENDPOINT&&window.WEB3_KEY){ fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({access_key:WEB3_KEY,subject:"SafeScreen chat lead — "+(data.name||"friend")+" ("+plan+")",name:data.name||"",plan:plan,story:data.story||"",how_long:data.duration||"",devices:data.devices||"",worry:data.concern||""})}); } }catch(e){}
     var link=(window.STRIPE&&STRIPE[pk])?STRIPE[pk]:"#start";
     var wa=(window.BIZ&&BIZ.whatsapp)?BIZ.whatsapp:"";
     var w=document.createElement("div");w.className="cacts";
