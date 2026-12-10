@@ -45,7 +45,7 @@
         {
           "@type": "Offer",
           "name": "SafeScreen Shield",
-          "description": "Core remote lockout, set up for you by a real person. $25 one-time setup, then $9.99/month, first month free.",
+          "description": "Core remote lockout, set up for you by a real person. $99 one-time setup, then $9.99/month.",
           "price": "99.00",
           "priceCurrency": "USD",
           "url": "https://trysafescreen.com/"
@@ -53,7 +53,7 @@
         {
           "@type": "Offer",
           "name": "SafeScreen Sealed",
-          "description": "Maximum lockout with extra hardening and priority support, set up for you by a real person. $30 one-time setup, then $9.99/month, first month free.",
+          "description": "Maximum lockout with extra hardening and priority support, set up for you by a real person. $129 one-time setup, then $9.99/month.",
           "price": "149.00",
           "priceCurrency": "USD",
           "url": "https://trysafescreen.com/"
@@ -86,7 +86,7 @@
         {
           "@type": "Question",
           "name": "Which devices does SafeScreen cover and what does it cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It covers iPhone, iPad, Android phones and tablets, and Windows PCs, all under one plan. Shield is $25 one-time setup then $9.99/month; Sealed, which survives a factory reset, is $30 setup then $9.99/month. The first month is free, and both include hands-on setup by a real person, upkeep, and 24/7 support." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It covers iPhone, iPad, Android phones and tablets, and Windows PCs, all under one plan. Shield is $99 one-time setup then $9.99/month; Sealed, which survives a factory reset, is $129 setup then $9.99/month. Both include hands-on setup by a real person, upkeep, and 24/7 support." }
         },
         {
           "@type": "Question",
@@ -302,7 +302,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 
 <section>
   <div class="wrap">
-    <div class="center"><span class="promopill">✦ Launch pricing — first month free</span></div>
+    <div class="center"><span class="promopill" id="promoPill">✦ Launch week only — ends December 17 · first month free</span></div>
     <h2 class="center">Two ways we can help</h2>
     <p class="lead center" style="margin:0 auto 0">A real person who knows the technology inside out sets up every device by hand and holds the key for you — that's the one-time setup. Not an app, not a call center: someone technically experienced who takes care of it, and who you can actually talk to. Pick how firmly you'd like things shut; you can change anytime.</p>
     <div class="grid tiers">
@@ -310,7 +310,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
         <p class="eyebrow" style="margin:0">Basic</p>
         <h3 class="tname">Shield</h3>
         <div class="amt">$9.99<small>/month</small></div>
-        <p class="setup"><span class="freemo">First month free</span> · Setup <span class="was">$99</span><span class="now">$25</span><span class="tag">Launch</span></p>
+        <p class="setup"><span class="freemo">First month free</span> · Setup <span class="was">$99</span><span class="now" data-regular="$99">$39.99</span><span class="tag">Launch week</span></p>
         <p class="desc">Locked on every device. You can't switch it off, only we hold the key. The one way out is wiping the whole device, a big and deliberate step.</p>
         <ul class="plist">
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> All your devices covered</li>
@@ -324,7 +324,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
         <p class="eyebrow" style="margin:0">Pro</p>
         <h3 class="tname">Sealed</h3>
         <div class="amt">$9.99<small>/month</small></div>
-        <p class="setup"><span class="freemo">First month free</span> · Setup <span class="was">$129</span><span class="now">$30</span><span class="tag">Launch</span></p>
+        <p class="setup"><span class="freemo">First month free</span> · Setup <span class="was">$129</span><span class="now" data-regular="$129">$49.99</span><span class="tag">Launch week</span></p>
         <p class="desc">Can't be removed at all, not even by wiping the device. Locked at the deepest level, so there is simply no way out but us.</p>
         <ul class="plist">
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Everything in Shield</li>
@@ -368,7 +368,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
     <details><summary>Is this an app I download and set up myself?</summary><p>No. It's not a program you install and manage on your own, which is exactly what you can undo in a weak moment. A real person sets it up with you over video, holds the key, and keeps it running, with human tech support reachable 24/7 whenever you need it.</p></details>
     <details><summary>Will you see what I browse?</summary><p>No. We block harmful content at the network level. We don't log or read what you do online.</p></details>
     <details><summary>Which devices does it cover?</summary><p>iPhone, iPad, Android phones and tablets, and Windows PCs, all under one plan.</p></details>
-    <details><summary>What does it cost?</summary><p>Shield is $25 setup then $9.99/month. Sealed is $30 setup then $9.99/month. The first month is free. The setup covers a real person securing every one of your devices by hand; the monthly covers upkeep and 24/7 support.</p></details>
+    <details><summary>What does it cost?</summary><p>Shield is $99 setup then $9.99/month. Sealed is $129 setup then $9.99/month. The setup covers a real person securing every one of your devices by hand; the monthly covers upkeep and 24/7 support. Launch-week discounts are shown on the pricing cards above.</p></details>
   </div>
 </section>
 
@@ -393,8 +393,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
         <label for="plan">Which plan?</label>
         <select id="plan" name="plan">
           <option value="Not sure yet">Not sure yet, help me pick</option>
-          <option value="Shield">Shield — $25 setup, $9.99/mo</option>
-          <option value="Sealed">Sealed — $30 setup, $9.99/mo</option>
+          <option value="Shield">Shield (basic)</option>
+          <option value="Sealed">Sealed (strongest)</option>
         </select>
       </div>
       <div class="field">
@@ -494,6 +494,21 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     thanks.scrollIntoView({ behavior: "smooth", block: "center" });
     /* Google Ads conversion can fire here, e.g. gtag('event','conversion',{...}); */
   });
+})();
+</script>
+<script>
+/* Launch promo auto-expiry — the launch price really only lasts one week.
+   After this date the setup price reverts to its regular rate on its own. */
+(function () {
+  var PROMO_END = new Date("2026-12-18T00:00:00"); // end of Dec 17
+  if (new Date() < PROMO_END) return;
+  document.querySelectorAll(".now").forEach(function (n) {
+    var reg = n.getAttribute("data-regular");
+    if (reg) n.textContent = reg;
+  });
+  document.querySelectorAll(".was, .tag, .freemo").forEach(function (e) { e.style.display = "none"; });
+  var pill = document.getElementById("promoPill");
+  if (pill) pill.style.display = "none";
 })();
 </script>
 </body>
