@@ -378,5 +378,94 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   });
 })();
 </script>
+<!-- Heart chat -->
+<style>
+.chatmodal{position:fixed;inset:0;background:rgba(18,28,22,.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:16px}
+.chatmodal.open{display:flex}
+.chatcard{background:var(--bg);width:100%;max-width:440px;height:min(640px,90vh);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.chathead{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
+.chatwho{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink)}
+.chatdot{width:9px;height:9px;border-radius:50%;background:#35c06a;box-shadow:0 0 0 3px rgba(53,192,106,.22)}
+.chatclose{background:none;border:0;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.chatmsgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cbub{max-width:85%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.cbot{align-self:flex-start;background:var(--accent-soft);color:var(--ink);border-bottom-left-radius:5px;white-space:pre-wrap}
+.cusr{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:5px}
+.ctyping{align-self:flex-start;background:var(--accent-soft);padding:14px 16px;border-radius:16px;border-bottom-left-radius:5px;display:inline-flex;gap:4px}
+.ctyping span{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5;animation:ctb 1s infinite}
+.ctyping span:nth-child(2){animation-delay:.15s}.ctyping span:nth-child(3){animation-delay:.3s}
+@keyframes ctb{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:.9}}
+.chatinput{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
+.chatinput input{flex:1;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--bg)}
+.chatinput button{background:var(--accent);color:#fff;border:0;border-radius:12px;width:48px;font-size:19px;cursor:pointer}
+.cacts{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.cacts a{display:block;text-align:center;padding:13px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.cacts a.prim{background:var(--accent);color:#fff}
+.cacts a.sec{background:var(--accent-soft);color:var(--accent)}
+</style>
+<div id="chatModal" class="chatmodal" aria-hidden="true">
+  <div class="chatcard">
+    <div class="chathead"><span class="chatwho"><span class="chatdot"></span> SafeScreen &middot; here with you</span><button class="chatclose" id="chatClose" aria-label="Close">&times;</button></div>
+    <div class="chatmsgs" id="chatMsgs"></div>
+    <form class="chatinput" id="chatForm" autocomplete="off"><input id="chatText" type="text" placeholder="Type your reply&hellip;"><button type="submit" aria-label="Send">&rarr;</button></form>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById("chatModal");
+  if(!modal) return;
+  var msgs=document.getElementById("chatMsgs"), form=document.getElementById("chatForm"), input=document.getElementById("chatText");
+  var plan=null, step=0, data={};
+  var FLOW=[
+    {say:["Hey — really glad you found this. 💛","Deciding to protect your focus is a bigger move than it sounds. Most people never actually do it.","Before anything else, what's your first name?"],key:"name"},
+    {say:["Good to meet you, {name}.","What keeps pulling you off course when you're trying to get real work done? Be honest — I just want to understand what you're up against."],key:"story"},
+    {say:["That makes complete sense, and you're far from alone in it.","How much of your day would you say it's quietly costing you?"],key:"duration"},
+    {say:["That's real time — and real income — slipping away. Let's get it back.","Which devices do you want us to set up so the distractions simply aren't an option? (phone, laptop, tablet…)"],key:"devices"},
+    {say:["Here's how it works, so it's clear: a real person sets everything up with you on a quick call, clears the distractions across every device, and holds the only key — so your focus stays protected without you having to police yourself.","Before anything else — is there something you're unsure about, or something you want to ask me first?"],key:"concern"},
+    {say:["Totally fair, and we'll walk you through all of it.","No rush at all, {name}. Whenever you're ready, you can get set up with {plan} below — or if you'd rather talk to a real person first, that works just as well.","Either way, you're already doing what most people only mean to. That counts."],final:true}
+  ];
+  function fill(t){return t.replace(/\{name\}/g,(data.name||"friend")).replace(/\{plan\}/g,(plan||""));}
+  function sc(){msgs.scrollTop=msgs.scrollHeight;}
+  function bot(t){var d=document.createElement("div");d.className="cbub cbot";d.textContent=fill(t);msgs.appendChild(d);sc();}
+  function usr(t){var d=document.createElement("div");d.className="cbub cusr";d.textContent=t;msgs.appendChild(d);sc();}
+  function typ(){var d=document.createElement("div");d.className="ctyping";d.id="ctyp";d.innerHTML="<span></span><span></span><span></span>";msgs.appendChild(d);sc();}
+  function untyp(){var t=document.getElementById("ctyp");if(t)t.remove();}
+  function run(){
+    var s=FLOW[step]; if(!s) return;
+    form.style.display="none";
+    var i=0;
+    (function nx(){
+      if(i>=s.say.length){ if(s.final){acts();} else {form.style.display="flex";input.focus();} return; }
+      typ();
+      setTimeout(function(){untyp();bot(s.say[i]);i++;setTimeout(nx,320);},720);
+    })();
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=input.value.trim(); if(!v)return;
+    usr(v); input.value="";
+    var s=FLOW[step]; if(s&&s.key)data[s.key]=v;
+    step++; run();
+  });
+  function acts(){
+    form.style.display="none";
+    var pk=plan==="Sealed"?"sealed":"shield";
+    var link=(window.STRIPE&&STRIPE[pk])?STRIPE[pk]:"#start";
+    var wa=(window.BIZ&&BIZ.whatsapp)?BIZ.whatsapp:"";
+    var w=document.createElement("div");w.className="cacts";
+    var a=document.createElement("a");a.className="prim";a.href=link;a.target="_blank";a.rel="noopener";a.textContent="When you're ready — get set up with "+plan;w.appendChild(a);
+    if(wa){
+      var body="Hi, I'm "+(data.name||"")+" and I'd like help with SafeScreen "+plan+". Devices: "+(data.devices||"")+".";
+      var b=document.createElement("a");b.className="sec";b.href="https://wa.me/"+wa+"?text="+encodeURIComponent(body);b.target="_blank";b.rel="noopener";b.textContent="I'd rather talk to a real person first";w.appendChild(b);
+    }
+    msgs.appendChild(w);sc();
+  }
+  window.openChat=function(p){plan=p;step=0;data={};msgs.innerHTML="";modal.classList.add("open");run();};
+  document.getElementById("chatClose").addEventListener("click",function(){modal.classList.remove("open");});
+  modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
+  var sb=document.getElementById("shieldBtn"); if(sb)sb.addEventListener("click",function(e){e.preventDefault();openChat("Shield");});
+  var se=document.getElementById("sealedBtn"); if(se)se.addEventListener("click",function(e){e.preventDefault();openChat("Sealed");});
+})();
+</script>
 </body>
 </html>
