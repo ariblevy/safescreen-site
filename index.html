@@ -446,7 +446,12 @@ var FORM_ENDPOINT = "";
 /* Stripe Payment Links — paste yours to take payment right on the site.
    Make them at dashboard.stripe.com > Payment Links; bundle the one-time setup
    + the monthly for each plan. Leave "" and the buttons go to the contact form. */
-var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed: "https://buy.stripe.com/eVq7sMaJz49PghQ8w00Ny01" };
+/* Old links charged the pre-launch price and were disabled 2026-12-10 so nobody is
+   charged an amount that doesn't match the advertised launch price. Rebuild the
+   Payment Links in Stripe ($39.99/$49.99 setup + $9.99/mo, first month free) and
+   paste the two new URLs below to re-enable one-click checkout. Empty = buttons
+   send people to the contact form / AI intake instead. */
+var STRIPE = { shield: "", sealed: "" };
 
 (function () {
   var form = document.getElementById("leadForm");

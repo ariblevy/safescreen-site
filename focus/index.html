@@ -245,7 +245,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
     </div>
     <div class="guarantee">
       <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> No contracts — cancel the monthly anytime</span>
-      <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> If we can't set up your devices, setup's free</span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> If we can't secure your devices, setup's free</span>
       <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Private &amp; judgment-free</span>
     </div>
   </div>
@@ -308,7 +308,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 <script>
 var BIZ = { whatsapp: "972535238183", email: "ablevy96@gmail.com" };
 var FORM_ENDPOINT = "";
-var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed: "https://buy.stripe.com/eVq7sMaJz49PghQ8w00Ny01" };
+/* Old links charged the pre-launch price and were disabled 2026-12-10 so nobody is
+   charged an amount that doesn't match the advertised launch price. Rebuild the
+   Payment Links in Stripe ($39.99/$49.99 setup + $9.99/mo, first month free) and
+   paste the two new URLs below to re-enable one-click checkout. Empty = buttons
+   send people to the contact form / AI intake instead. */
+var STRIPE = { shield: "", sealed: "" };
 
 (function () {
   var form = document.getElementById("leadForm");
