@@ -130,6 +130,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
       <a href="#start" class="btn">Set up my focus space</a>
       <a class="btn alt" href="https://wa.me/972535238183?text=Hi%2C%20I%27d%20like%20help%20setting%20up%20a%20focused%20online%20space." target="_blank" rel="noopener">Or message us on WhatsApp</a>
     </div>
+    <p style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. Reach out now and we can often have you set up today.</p>
     <div class="trust">
       <span>Every device</span>
       <span>Any network</span>
@@ -193,7 +194,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
       <div class="step">
         <div class="n">1</div>
         <h3>Tell us your setup</h3>
-        <p>A quick private call. Tell us your devices and what keeps pulling you off course.</p>
+        <p>A quick private call. A real person replies personally, usually the same day. Tell us your devices and what keeps pulling you off course.</p>
       </div>
       <div class="step">
         <div class="n">2</div>
@@ -253,7 +254,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 <section class="band" id="start">
   <div class="wrap">
     <h2 class="center">Set up your focus space</h2>
-    <p class="lead center" style="margin-bottom:22px">No pressure, no pitch. Tell us a little and we'll find a time to talk, privately.</p>
+    <p class="lead center" style="margin-bottom:22px">No pressure, no pitch. Tell us a little and a real person gets back to you personally — usually the same day, often within hours — to find a time to talk, privately.</p>
     <div class="aiintake">
       <p><b>Not sure what you need? Let an AI help.</b> It'll ask you a few quick, private questions, then hand you a ready-made email to send us — so a real person can build your focus space right.</p>
       <div class="aibtns">
@@ -295,7 +296,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
     </form>
     <div class="formcard thanks" id="thanks">
       <h3>Thank you for reaching out.</h3>
-      <p>We've opened a message with your details so you can send it to us. We'll be in touch, privately, to set up your call.</p>
+      <p>We've opened a message with your details so you can send it to us. A real person will get back to you personally — usually the same day — to set up your call.</p>
     </div>
   </div>
 </section>
@@ -425,7 +426,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     {say:["That makes complete sense, and you're far from alone in it.","How much of your day would you say it's quietly costing you?"],key:"duration"},
     {say:["That's real time — and real income — slipping away. Let's get it back.","Which devices do you want us to set up so the distractions simply aren't an option? (phone, laptop, tablet…)"],key:"devices"},
     {say:["Here's how it works, so it's clear: a real person sets everything up with you on a quick call, clears the distractions across every device, and holds the only key — so your focus stays protected without you having to police yourself.","Before anything else — is there something you're unsure about, or something you want to ask me first?"],key:"concern"},
-    {say:["Totally fair, and we'll walk you through all of it.","No rush at all, {name}. Whenever you're ready, you can get set up with {plan} below — or if you'd rather talk to a real person first, that works just as well.","Either way, you're already doing what most people only mean to. That counts."],final:true}
+    {say:["Totally fair, and we'll walk you through all of it.","No rush at all, {name}. Whenever you're ready, you can get set up with {plan} below — or if you'd rather talk to a real person first, that works just as well.","And once you reach out, we don't keep you waiting — a real person gets moving right away, and most people are fully set up the same day, often in under an hour.","Either way, you're already doing what most people only mean to. That counts."],final:true}
   ];
   function fill(t){return t.replace(/\{name\}/g,(data.name||"friend")).replace(/\{plan\}/g,(plan||""));}
   function sc(){msgs.scrollTop=msgs.scrollHeight;}

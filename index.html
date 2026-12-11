@@ -226,6 +226,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
       <a href="#start" class="btn">Reach out — we're here</a>
       <a class="btn alt" href="https://wa.me/972535238183?text=Hi%2C%20I%27d%20like%20some%20help%20securing%20my%20devices." target="_blank" rel="noopener">Or just message us on WhatsApp</a>
     </div>
+    <p style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. Reach out now and we can often have you set up today.</p>
     <div class="trust">
       <span>Every device</span>
       <span>Any network</span>
@@ -289,7 +290,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
       <div class="step">
         <div class="n">1</div>
         <h3>Reach out</h3>
-        <p>Message us whenever you're ready, no pressure. Tell us which devices you'd like help with.</p>
+        <p>Message us whenever you're ready, no pressure. A real person replies personally, usually the same day. Tell us which devices you'd like help with.</p>
       </div>
       <div class="step">
         <div class="n">2</div>
@@ -379,7 +380,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 <section class="band" id="start">
   <div class="wrap">
     <h2 class="center">Reach out whenever you're ready</h2>
-    <p class="lead center" style="margin-bottom:22px">No pressure, no pitch. Tell us a little and we'll find a time to talk, privately.</p>
+    <p class="lead center" style="margin-bottom:22px">No pressure, no pitch. Tell us a little and a real person gets back to you personally — usually the same day, often within hours — to find a time to talk, privately.</p>
     <div class="aiintake">
       <p><b>Not sure what you need? Let an AI help.</b> It'll ask you a few quick, private questions, then hand you a ready-made email to send us — so a real person can set you up right.</p>
       <div class="aibtns">
@@ -421,7 +422,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
     </form>
     <div class="formcard thanks" id="thanks">
       <h3>Thank you for reaching out.</h3>
-      <p>We've opened a message with your details so you can send it to us. We'll be in touch, privately, to set up your call.</p>
+      <p>We've opened a message with your details so you can send it to us. A real person will get back to you personally — usually the same day — to set up your call.</p>
     </div>
   </div>
 </section>
@@ -563,7 +564,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     {say:["I hear you. That takes a lot to put into words, and I'm really glad you did.","How long has this been weighing on you?"],key:"duration"},
     {say:["That's a long time to carry something by yourself. You don't have to anymore — that's the whole reason we're here.","Which devices would you want us to secure for you? (your phone, laptop, tablet… whatever tends to pull at you)"],key:"devices"},
     {say:["Here's exactly how it works, so nothing feels uncertain: a real person sets it all up with you on a quick call, locks every device, and quietly holds the only key. Nothing for you to manage, and nothing you can undo in a weak moment.","Before we talk about anything else — is there something you're worried about, or something you'd want to ask me first?"],key:"concern"},
-    {say:["That's a completely fair thing to feel, and we'll be right beside you through it.","There's no rush at all, {name}. Whenever you feel ready, you can get set up with {plan} below — or if you'd rather just talk to a real person first, that's an equally good place to start.","Either way: you've already taken the hardest step today. I mean that."],final:true}
+    {say:["That's a completely fair thing to feel, and we'll be right beside you through it.","There's no rush at all, {name}. Whenever you feel ready, you can get set up with {plan} below — or if you'd rather just talk to a real person first, that's an equally good place to start.","And once you reach out, we don't keep you waiting — a real person gets moving right away, and most people are fully set up the same day, often in under an hour.","Either way: you've already taken the hardest step today. I mean that."],final:true}
   ];
   function fill(t){return t.replace(/\{name\}/g,(data.name||"friend")).replace(/\{plan\}/g,(plan||""));}
   function sc(){msgs.scrollTop=msgs.scrollHeight;}
