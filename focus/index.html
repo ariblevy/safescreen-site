@@ -51,7 +51,7 @@ a{color:var(--accent)}
 .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent);padding:13px 26px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.wafloat{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wafloat{position:fixed;left:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .wafloat:hover{filter:brightness(1.05)}
 .wafloat:focus-visible{outline:3px solid #0c7a52;outline-offset:3px}
 .wafloat svg{width:22px;height:22px;fill:#fff}
@@ -136,7 +136,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   .aripop-name{font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 12px;text-transform:uppercase}
   .aripop-msg{font-size:18px;line-height:1.55;margin:0 0 22px}
   .aripop-msg b{color:var(--accent)}
-  .aripop-btn{display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .aripop-form{display:flex;gap:8px;margin-top:2px}
+  .aripop-input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--bg);outline:none}
+  .aripop-input:focus{border-color:var(--accent)}
+  .aripop-send{flex:0 0 auto;width:54px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:20px;cursor:pointer}
   .aripop-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
 </style>
 </head>
@@ -519,13 +522,20 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       +"<div class='aripop-face' aria-hidden='true'>👋</div>"
       +"<p class='aripop-name'>Ari &mdash; a real person</p>"
       +"<p class='aripop-msg'>Hi, I'm Ari, and I'm here for you &mdash; <b>I'm not an AI.</b> If you're serious about getting your work done and willing to put in the work, I'll help you build a space where you can focus and earn. Speak to me. I'm with you.</p>"
-      +"<button class='aripop-btn' type='button' id='aripopGo'>Speak to me</button>"
+      +"<form class='aripop-form' id='aripopForm'><input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Type your reply to Ari…' aria-label='Your message to Ari'><button class='aripop-send' type='submit' aria-label='Send'>➤</button></form>"
       +"</div>";
     document.body.appendChild(ov);
     function close(){ov.classList.remove("in");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);}
     ov.addEventListener("click",function(e){if(e.target===ov)close();});
     ov.querySelector(".aripop-x").addEventListener("click",close);
-    ov.querySelector("#aripopGo").addEventListener("click",function(){try{if(window.Tawk_API){if(Tawk_API.maximize)Tawk_API.maximize();else if(Tawk_API.toggle)Tawk_API.toggle();}}catch(e){}close();});
+    ov.querySelector("#aripopForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      var inp=ov.querySelector("#aripopInput");
+      var txt=(inp.value||"").replace(/^\s+|\s+$/g,"");
+      if(txt){try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","New SafeScreen chat reply");fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
+      try{if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();if(txt)setTimeout(function(){try{Tawk_API.setChatInputMessage(txt);}catch(e){}},600);}}catch(e){}
+      close();
+    });
     requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("in");});});
   }
   if(reduce){h.textContent=full;showAll();return;}
