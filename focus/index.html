@@ -133,8 +133,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <div class="wrap">
     <p class="eyebrow">Focus · Private · Set up by a real person</p>
     <h1>The distraction blocker you can't get around.</h1>
-    <p class="lead">You've tried blocking apps before and slipped past them. Not this one: a real person locks porn and distractions off every device, holds the only key, and closes the VPN and proxy workarounds too — so short of completely wiping the device, there's no way around it and no off-switch you control.</p>
-    <p style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ Get around it without wiping your device — your money back</p>
+    <p class="lead">You've tried blocking apps before and slipped past them. Not this one: a real person locks porn and distractions off every device, holds the only key, and closes the VPN and proxy workarounds too — so once it's on, there's no off-switch you control and nothing you can quietly undo.</p>
+    <p style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ We lock it down on your devices — or your money back</p>
     <p style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$19/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
     <div class="hero-cta">
       <a href="#start" class="btn">Get started — talk to a real person</a>
@@ -230,7 +230,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <h3 class="tname">Shield</h3>
         <div class="amt">$19<small>/month</small></div>
         <p class="setup">$99 one-time setup</p>
-        <p class="desc">Distractions locked out on every device. You can't switch it off — only we hold the key. The one way out is wiping the whole device, a big and deliberate step.</p>
+        <p class="desc">Distractions locked out on every device. You can't switch it off or undo it — only we hold the key, and we close the VPN and proxy workarounds too.</p>
         <ul class="plist">
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> All your devices covered</li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> We hold the only key</li>
@@ -255,7 +255,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </div>
     <div class="guarantee">
       <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> No contracts — cancel the monthly anytime</span>
-      <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Get around it without wiping your device, or your money back</span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> We lock it down on your devices, or your money back</span>
       <span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Private &amp; judgment-free</span>
     </div>
   </div>
@@ -331,7 +331,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
 
   /* AI intake: open the visitor's own Claude/ChatGPT pre-loaded to interview them,
      then hand them a one-tap email to BIZ.email. */
-  var AI_PROMPT = "You are a warm, focused intake assistant for SafeScreen, a service that remotely locks distracting and explicit content off someone's devices so they can concentrate on their work and income. A real person who knows the technology sets it up and holds the only key, so distractions simply aren't an option. I'm a visitor who's interested. Please ask me a few short questions, ONE AT A TIME, waiting for my reply between each: (1) what keeps pulling my focus online and what I want to protect my attention for; (2) which devices I use (iPhone, iPad, Android, Windows); (3) how strict I want it, and whether I want the basic Shield plan or Sealed with priority support (on both, the only way around it is fully wiping the device). Keep it brief and practical. When you have my answers, write a short, friendly email to SafeScreen summarizing what I need, and give it to me as a clickable markdown link labelled \"Send this to SafeScreen\" pointing to mailto:" + (BIZ.email || "ablevy96@gmail.com") + " with the subject \"SafeScreen enquiry\" and the summary as the body, so I can send it in one tap. Then let me know I can also message them on WhatsApp. Start now by greeting me and asking your first question.";
+  var AI_PROMPT = "You are a warm, focused intake assistant for SafeScreen, a service that remotely locks distracting and explicit content off someone's devices so they can concentrate on their work and income. A real person who knows the technology sets it up and holds the only key, so distractions simply aren't an option. I'm a visitor who's interested. Please ask me a few short questions, ONE AT A TIME, waiting for my reply between each: (1) what keeps pulling my focus online and what I want to protect my attention for; (2) which devices I use (iPhone, iPad, Android, Windows); (3) how strict I want it, and whether I want the basic Shield plan or Sealed with priority support. Keep it brief and practical. When you have my answers, write a short, friendly email to SafeScreen summarizing what I need, and give it to me as a clickable markdown link labelled \"Send this to SafeScreen\" pointing to mailto:" + (BIZ.email || "ablevy96@gmail.com") + " with the subject \"SafeScreen enquiry\" and the summary as the body, so I can send it in one tap. Then let me know I can also message them on WhatsApp. Start now by greeting me and asking your first question.";
   var claudeBtn = document.getElementById("aiClaudeBtn");
   var chatgptBtn = document.getElementById("aiChatgptBtn");
   if (claudeBtn) claudeBtn.href = "https://claude.ai/new?q=" + encodeURIComponent(AI_PROMPT);
