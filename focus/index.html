@@ -536,7 +536,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       try{if(window.clarity)clarity("event","ari_popup_reply");}catch(e){}
       var inp=ov.querySelector("#aripopInput");
       var txt=(inp.value||"").replace(/^\s+|\s+$/g,"");
-      if(txt){try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","New SafeScreen chat reply");fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
+      if(txt){try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen reply: "+txt.slice(0,60));fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
       try{if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();if(txt)setTimeout(function(){try{Tawk_API.setChatInputMessage(txt);}catch(e){}},600);}}catch(e){}
       close();
     });
