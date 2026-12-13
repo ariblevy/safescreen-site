@@ -125,7 +125,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   .hero.typing .reveal{opacity:0;transform:translateY(10px)}
   .hero.typing .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
   #typeline{min-height:1.1em}
-  #typeline .caret{display:inline-block;width:3px;height:0.95em;background:currentColor;margin-left:4px;vertical-align:text-bottom;animation:ssblink 1.05s step-end infinite;border-radius:1px}
+  #typeline .caret{display:inline-block;width:2px;height:0.95em;background:currentColor;margin:0 1px;vertical-align:text-bottom;animation:ssblink 1.05s step-end infinite;border-radius:1px}
   #typeline .caret.gone{opacity:0;animation:none;transition:opacity .5s ease}
   @keyframes ssblink{50%{opacity:0}}
   @media (prefers-reduced-motion:reduce){.hero.typing .reveal{opacity:1;transform:none}#typeline .caret{display:none}}
@@ -503,21 +503,16 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   if(reduce){h.textContent=full;showAll();return;}
   h.textContent="";
-  h.style.position="relative";
-  var ghost=document.createElement("span");
-  ghost.textContent=full;
-  ghost.setAttribute("aria-hidden","true");
-  ghost.style.visibility="hidden";
-  var typed=document.createElement("span");
-  typed.style.position="absolute";
-  typed.style.left="0";typed.style.top="0";typed.style.right="0";
-  var textNode=document.createTextNode("");
+  var shown=document.createElement("span");
   var caret=document.createElement("span");
   caret.className="caret";
-  typed.appendChild(textNode);
-  typed.appendChild(caret);
-  h.appendChild(ghost);
-  h.appendChild(typed);
+  var pending=document.createElement("span");
+  pending.setAttribute("aria-hidden","true");
+  pending.style.visibility="hidden";
+  pending.textContent=full;
+  h.appendChild(shown);
+  h.appendChild(caret);
+  h.appendChild(pending);
   var idx=0;
   function delayFor(next,prev){
     var d=42+Math.random()*58;
@@ -529,7 +524,8 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   function step(){
     if(idx>=full.length){caret.classList.add("gone");showAll();return;}
     var ch=full.charAt(idx);
-    textNode.nodeValue+=ch;
+    shown.textContent+=ch;
+    pending.textContent=full.slice(idx+1);
     idx++;
     setTimeout(step,delayFor(full.charAt(idx)||"",ch));
   }
