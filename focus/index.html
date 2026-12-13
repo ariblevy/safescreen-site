@@ -128,7 +128,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   #typeline .caret{display:inline-block;width:2px;height:0.95em;background:currentColor;margin:0 1px;vertical-align:text-bottom;animation:ssblink 1.05s step-end infinite;border-radius:1px}
   #typeline .caret.gone{opacity:0;animation:none;transition:opacity .5s ease}
   @keyframes ssblink{50%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.hero.typing .reveal{opacity:1;transform:none}#typeline .caret{display:none}}
 </style>
 </head>
 <body>
@@ -498,7 +497,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var hero=(h.closest&&h.closest(".hero"))||h.parentNode;
   var full=h.getAttribute("data-type")||h.textContent;
   var reveals=hero.querySelectorAll(".reveal");
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var reduce=false;
   hero.classList.add("typing");
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   if(reduce){h.textContent=full;showAll();return;}
