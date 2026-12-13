@@ -121,6 +121,15 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "zraf72q5bw");
 </script>
+<style>
+  .hero.typing .reveal{opacity:0;transform:translateY(10px)}
+  .hero.typing .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+  #typeline{min-height:1.1em}
+  #typeline .caret{display:inline-block;width:3px;height:0.95em;background:currentColor;margin-left:4px;vertical-align:text-bottom;animation:ssblink 1.05s step-end infinite;border-radius:1px}
+  #typeline .caret.gone{opacity:0;animation:none;transition:opacity .5s ease}
+  @keyframes ssblink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hero.typing .reveal{opacity:1;transform:none}#typeline .caret{display:none}}
+</style>
 </head>
 <body>
 
@@ -131,17 +140,17 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Focus · Private · Set up by a real person</p>
-    <h1>The distraction blocker you can't get around.</h1>
-    <p class="lead">You've tried blocking apps before and slipped past them. Not this one: a real person locks porn and distractions off every device, holds the only key, and closes the VPN and proxy workarounds too — so once it's on, there's no off-switch you control and nothing you can quietly undo.</p>
-    <p style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ We lock it down on your devices — or your money back</p>
-    <p style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$19/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
-    <div class="hero-cta">
+    <p class="eyebrow reveal">Focus · Private · Set up by a real person</p>
+    <h1 id="typeline" data-type="You're done getting pulled away — this time, for good.">You're done getting pulled away — this time, for good.</h1>
+    <p class="lead reveal">You've tried blocking apps before and slipped past them. Not this one: a real person locks porn and distractions off every device, holds the only key, and closes the VPN and proxy workarounds too — so once it's on, there's no off-switch you control and nothing you can quietly undo.</p>
+    <p class="reveal" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ We lock it down on your devices — or your money back</p>
+    <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$19/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
+    <div class="hero-cta reveal">
       <a href="#start" class="btn">Get started — talk to a real person</a>
       <a class="btn alt" href="https://wa.me/972535238183?text=Hi%2C%20I%27d%20like%20help%20setting%20up%20a%20focused%20online%20space." target="_blank" rel="noopener">Or message us on WhatsApp</a>
     </div>
-    <p style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. Reach out now and we can often have you set up today.</p>
-    <div class="trust">
+    <p class="reveal" style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. Reach out now and we can often have you set up today.</p>
+    <div class="trust reveal">
       <span>Every device</span>
       <span>Any network</span>
       <span><b>We</b> hold the key</span>
@@ -480,6 +489,40 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
   var sb=document.getElementById("shieldBtn"); if(sb)sb.addEventListener("click",function(e){e.preventDefault();openChat("Shield");});
   var se=document.getElementById("sealedBtn"); if(se)se.addEventListener("click",function(e){e.preventDefault();openChat("Sealed");});
+})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById("typeline");
+  if(!h)return;
+  var hero=(h.closest&&h.closest(".hero"))||h.parentNode;
+  var full=h.getAttribute("data-type")||h.textContent;
+  var reveals=hero.querySelectorAll(".reveal");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  hero.classList.add("typing");
+  function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
+  if(reduce){h.textContent=full;showAll();return;}
+  h.textContent="";
+  var typed=document.createElement("span");
+  var caret=document.createElement("span");
+  caret.className="caret";
+  h.appendChild(typed);h.appendChild(caret);
+  var idx=0;
+  function delayFor(next,prev){
+    var d=42+Math.random()*58;
+    if(next===" ")d+=18;
+    if(prev==="."||prev===","||prev==="—"||prev===";"||prev===":")d+=190+Math.random()*170;
+    if(Math.random()<0.06)d+=140+Math.random()*190;
+    return d;
+  }
+  function step(){
+    if(idx>=full.length){caret.classList.add("gone");showAll();return;}
+    var ch=full.charAt(idx);
+    typed.textContent+=ch;
+    idx++;
+    setTimeout(step,delayFor(full.charAt(idx)||"",ch));
+  }
+  setTimeout(step,430);
 })();
 </script>
 </body>
