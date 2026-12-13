@@ -547,17 +547,16 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       var msg=txt||DEFAULTMSG;
       try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen lead: "+msg.slice(0,60));fd.append("message",msg);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}
       if(channel==="wa"){try{window.open("https://wa.me/972535238183?text="+encodeURIComponent(msg),"_blank");}catch(e){}}
-      else{try{window.location.href="mailto:ablevy96@gmail.com?subject="+encodeURIComponent("SafeScreen — I need help")+"&body="+encodeURIComponent(msg);}catch(e){}}
+      else{try{window.open("https://mail.google.com/mail/?view=cm&fs=1&to=ablevy96@gmail.com&su="+encodeURIComponent("SafeScreen — I need help")+"&body="+encodeURIComponent(msg),"_blank");}catch(e){}}
       var card=ov.querySelector(".aripop");
       card.innerHTML="<button class='aripop-x' type='button' aria-label='Close'>&times;</button>"
         +"<div class='aripop-face' aria-hidden='true'>👋</div>"
         +"<p class='aripop-name'><span class='aripop-dot'></span>Ari &mdash; a real person, here now</p>"
         +"<p class='aripop-msg'>"+(channel==="wa"?"Opening WhatsApp now — just tap send, and your message comes straight to me.":"Opening your email now — just tap send, and it comes straight to me.")+" I'll reply personally, very soon.</p>"
-        +"<p class='aripop-also'>Want to reach me another way too?</p>"
-        +"<div class='aripop-btns'><button class='aripop-wa' id='aripopWa2' type='button'>💬 WhatsApp</button><button class='aripop-em' id='aripopEm2' type='button'>✉️ Email</button></div>";
+        +"<p class='aripop-also'>Want to reach me the other way too?</p>"
+        +"<div class='aripop-btns'>"+(channel==="wa"?"<button class='aripop-em' id='aripopOther' type='button'>✉️ Email</button>":"<button class='aripop-wa' id='aripopOther' type='button'>💬 WhatsApp</button>")+"</div>";
       card.querySelector(".aripop-x").addEventListener("click",close);
-      card.querySelector("#aripopWa2").addEventListener("click",function(){go("wa");});
-      card.querySelector("#aripopEm2").addEventListener("click",function(){go("email");});
+      card.querySelector("#aripopOther").addEventListener("click",function(){go(channel==="wa"?"email":"wa");});
     }
     ov.querySelector("#aripopForm").addEventListener("submit",function(e){e.preventDefault();go("wa");});
     ov.querySelector("#aripopEm").addEventListener("click",function(){go("email");});
