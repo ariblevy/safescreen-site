@@ -224,6 +224,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   #typeline .caret{display:inline-block;width:2px;height:0.95em;background:currentColor;margin:0 1px;vertical-align:text-bottom;animation:ssblink 1.05s step-end infinite;border-radius:1px}
   #typeline .caret.gone{opacity:0;animation:none;transition:opacity .5s ease}
   @keyframes ssblink{50%{opacity:0}}
+  .aripop-ov{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(10,24,16,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+  .aripop-ov.in{opacity:1;pointer-events:auto}
+  .aripop{position:relative;width:100%;max-width:420px;background:var(--surface);color:var(--ink);border-radius:24px;padding:34px 28px 28px;box-shadow:0 24px 70px rgba(0,0,0,.4);text-align:center;transform:translateY(16px) scale(.94);transition:transform .5s cubic-bezier(.2,.9,.25,1.25)}
+  .aripop-ov.in .aripop{transform:none}
+  .aripop-face{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 18px rgba(12,122,82,.4)}
+  .aripop-name{font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 12px;text-transform:uppercase}
+  .aripop-msg{font-size:18px;line-height:1.55;margin:0 0 22px}
+  .aripop-msg b{color:var(--accent)}
+  .aripop-btn{display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .aripop-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
 </style>
 </head>
 <body>
@@ -638,6 +648,24 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var reduce=false;
   hero.classList.add("typing");
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
+  function showAriPop(){
+    if(document.querySelector(".aripop-ov"))return;
+    var ov=document.createElement("div");
+    ov.className="aripop-ov";
+    ov.innerHTML="<div class='aripop' role='dialog' aria-modal='true' aria-label='A message from Ari'>"
+      +"<button class='aripop-x' type='button' aria-label='Close'>&times;</button>"
+      +"<div class='aripop-face' aria-hidden='true'>👋</div>"
+      +"<p class='aripop-name'>Ari &mdash; a real person</p>"
+      +"<p class='aripop-msg'>Hi, I'm Ari, and I'm here for you &mdash; <b>I'm not an AI.</b> If you're serious about this and willing to sacrifice for it, I'll help you stop it for good. Speak to me. I'm with you.</p>"
+      +"<button class='aripop-btn' type='button' id='aripopGo'>Speak to me</button>"
+      +"</div>";
+    document.body.appendChild(ov);
+    function close(){ov.classList.remove("in");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);}
+    ov.addEventListener("click",function(e){if(e.target===ov)close();});
+    ov.querySelector(".aripop-x").addEventListener("click",close);
+    ov.querySelector("#aripopGo").addEventListener("click",function(){try{if(window.Tawk_API){if(Tawk_API.maximize)Tawk_API.maximize();else if(Tawk_API.toggle)Tawk_API.toggle();}}catch(e){}close();});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("in");});});
+  }
   if(reduce){h.textContent=full;showAll();return;}
   h.textContent="";
   var shown=document.createElement("span");
@@ -659,7 +687,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     return d;
   }
   function step(){
-    if(idx>=full.length){caret.classList.add("gone");showAll();return;}
+    if(idx>=full.length){caret.classList.add("gone");showAll();setTimeout(showAriPop,650);return;}
     var ch=full.charAt(idx);
     shown.textContent+=ch;
     pending.textContent=full.slice(idx+1);
