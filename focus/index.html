@@ -170,7 +170,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <h1 id="typeline" data-type="You're done getting pulled away — this time, for good.">You're done getting pulled away — this time, for good.</h1>
     <p class="lead reveal">You've tried blocking apps before and slipped past them. Not this one: a real person locks porn and distractions off every device, holds the only key, and closes the VPN and proxy workarounds too — so once it's on, there's no off-switch you control and nothing you can quietly undo.</p>
     <p class="reveal" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ We lock it down on your devices — or your money back</p>
-    <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$19/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
+    <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$3.99/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
     <div class="hero-cta reveal">
       <a href="#start" class="btn">Get started — talk to a real person</a>
       <a class="btn alt" href="https://wa.me/972535238183?text=Hi%2C%20I%27d%20like%20help%20setting%20up%20a%20focused%20online%20space." target="_blank" rel="noopener">Or message us on WhatsApp</a>
@@ -263,7 +263,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <div class="card tier">
         <p class="eyebrow" style="margin:0">Basic</p>
         <h3 class="tname">Shield</h3>
-        <div class="amt">$19<small>/month</small></div>
+        <div class="amt">$3.99<small>/month</small></div>
         <p class="setup">$99 one-time setup</p>
         <p class="desc">Distractions locked out on every device. You can't switch it off or undo it — only we hold the key, and we close the VPN and proxy workarounds too.</p>
         <ul class="plist">
@@ -277,7 +277,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <span class="badge">Strongest</span>
         <p class="eyebrow" style="margin:0">Pro</p>
         <h3 class="tname">Sealed</h3>
-        <div class="amt">$39<small>/month</small></div>
+        <div class="amt">$3.99<small>/month</small></div>
         <p class="setup">$149 one-time setup</p>
         <p class="desc">Everything in Shield, hardened as far as it goes — plus priority support and regular check-ins, so your focus setup stays locked and looked after.</p>
         <ul class="plist">
@@ -325,8 +325,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <label for="plan">Which plan?</label>
         <select id="plan" name="plan">
           <option value="Not sure yet">Not sure yet, help me pick</option>
-          <option value="Shield">Shield — $99 setup, $19/mo</option>
-          <option value="Sealed">Sealed — $149 setup, $39/mo</option>
+          <option value="Shield">Shield — $99 setup, $3.99/mo</option>
+          <option value="Sealed">Sealed — $149 setup, $3.99/mo</option>
         </select>
       </div>
       <div class="field">
@@ -354,7 +354,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 var BIZ = { whatsapp: "972535238183", email: "ablevy96@gmail.com" };
 var FORM_ENDPOINT = "https://api.web3forms.com/submit";
 var WEB3_KEY = "43de274f-3d6c-4a56-be47-19f77c6a3af1";
-var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed: "https://buy.stripe.com/eVq7sMaJz49PghQ8w00Ny01" };
+/* Old $19/$39 links removed 2026-12-13 pending new $3.99/mo Stripe links — paste the new ones here to re-enable direct checkout. */
+var STRIPE = { shield: "", sealed: "" };
 
 (function () {
   var form = document.getElementById("leadForm");
