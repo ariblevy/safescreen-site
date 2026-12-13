@@ -113,6 +113,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .aiintake-or{color:var(--muted);font-size:14px;margin-top:10px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<!-- Google tag (gtag.js) — Google Ads conversion tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18620222077"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','AW-18620222077');
+</script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
@@ -518,7 +526,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var reveals=hero.querySelectorAll(".reveal");
   var reduce=false;
   hero.classList.add("typing");
-  try{var waf=document.querySelector(".wafloat");if(waf)waf.addEventListener("click",function(){try{if(window.clarity)clarity("event","whatsapp_click");}catch(e){}});}catch(e){}
+  try{var waf=document.querySelector(".wafloat");if(waf)waf.addEventListener("click",function(){try{if(window.clarity)clarity("event","whatsapp_click");}catch(e){}try{if(window.gtag)gtag("event","conversion",{send_to:"AW-18620222077/fFNeCJSN1ssdEP2U6K5F"});}catch(e){}});}catch(e){}
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   function showAriPop(){
     if(document.querySelector(".aripop-ov"))return;
@@ -543,7 +551,7 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     function hrefFor(ch,msg){return ch==="wa"?("https://wa.me/972535238183?text="+encodeURIComponent(msg)):("https://mail.google.com/mail/?view=cm&fs=1&to=ablevy96@gmail.com&su="+encodeURIComponent("SafeScreen — I need help")+"&body="+encodeURIComponent(msg));}
     function curMsg(){var inp=ov.querySelector("#aripopInput");var t=inp?(inp.value||"").replace(/^\s+|\s+$/g,""):"";return t||DEFAULTMSG;}
     function syncHrefs(){var m=curMsg();var wa=ov.querySelector("#aripopWa"),em=ov.querySelector("#aripopEm");if(wa)wa.href=hrefFor("wa",m);if(em)em.href=hrefFor("email",m);}
-    function track(ch,msg){try{if(window.clarity)clarity("event",ch==="wa"?"ari_popup_wa":"ari_popup_email");}catch(e){}try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen lead: "+msg.slice(0,60));fd.append("message",msg);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
+    function track(ch,msg){try{if(window.clarity)clarity("event",ch==="wa"?"ari_popup_wa":"ari_popup_email");}catch(e){}try{if(window.gtag)gtag("event","conversion",{send_to:"AW-18620222077/fFNeCJSN1ssdEP2U6K5F"});}catch(e){}try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen lead: "+msg.slice(0,60));fd.append("message",msg);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
     function showConfirm(ch,msg){
       var other=ch==="wa"?"email":"wa";
       var oh=other==="wa"?"<a class='aripop-wa' id='aripopOther' target='_blank' rel='noopener' href='"+hrefFor("wa",msg)+"'>💬 WhatsApp</a>":"<a class='aripop-em' id='aripopOther' target='_blank' rel='noopener' href='"+hrefFor("email",msg)+"'>✉️ Email</a>";
