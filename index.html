@@ -650,6 +650,8 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var reveals=hero.querySelectorAll(".reveal");
   var reduce=false;
   hero.classList.add("typing");
+  try{var waf=document.querySelector(".wafloat");if(waf)waf.addEventListener("click",function(){try{if(window.clarity)clarity("event","whatsapp_click");}catch(e){}});}catch(e){}
+  try{window.Tawk_API=window.Tawk_API||{};window.Tawk_API.onChatStarted=function(){try{if(window.clarity)clarity("event","chat_started");}catch(e){}};}catch(e){}
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   function showAriPop(){
     if(document.querySelector(".aripop-ov"))return;
@@ -663,11 +665,13 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       +"<form class='aripop-form' id='aripopForm'><input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Type your reply to Ari…' aria-label='Your message to Ari'><button class='aripop-send' type='submit' aria-label='Send'>➤</button></form>"
       +"</div>";
     document.body.appendChild(ov);
+    try{if(window.clarity)clarity("event","ari_popup_shown");}catch(e){}
     function close(){ov.classList.remove("in");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);}
     ov.addEventListener("click",function(e){if(e.target===ov)close();});
     ov.querySelector(".aripop-x").addEventListener("click",close);
     ov.querySelector("#aripopForm").addEventListener("submit",function(e){
       e.preventDefault();
+      try{if(window.clarity)clarity("event","ari_popup_reply");}catch(e){}
       var inp=ov.querySelector("#aripopInput");
       var txt=(inp.value||"").replace(/^\s+|\s+$/g,"");
       if(txt){try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","New SafeScreen chat reply");fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
