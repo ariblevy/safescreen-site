@@ -138,10 +138,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   @keyframes aripulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   .aripop-msg{font-size:18px;line-height:1.55;margin:0 0 22px}
   .aripop-msg b{color:var(--accent)}
-  .aripop-form{display:flex;gap:8px;margin-top:2px}
-  .aripop-input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--bg);outline:none}
+  .aripop-form{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+  .aripop-input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:16px;font-family:inherit;color:var(--ink);background:var(--bg);outline:none}
   .aripop-input:focus{border-color:var(--accent)}
-  .aripop-send{flex:0 0 auto;width:54px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:20px;cursor:pointer}
+  .aripop-btns{display:flex;gap:10px}
+  .aripop-wa,.aripop-em{flex:1;border:0;border-radius:12px;padding:15px 10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+  .aripop-wa{background:#25d366;color:#05371b}
+  .aripop-em{background:var(--accent);color:var(--accent-ink)}
   .aripop-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
 </style>
 </head>
@@ -515,7 +518,6 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   var reduce=false;
   hero.classList.add("typing");
   try{var waf=document.querySelector(".wafloat");if(waf)waf.addEventListener("click",function(){try{if(window.clarity)clarity("event","whatsapp_click");}catch(e){}});}catch(e){}
-  try{window.Tawk_API=window.Tawk_API||{};window.Tawk_API.onChatStarted=function(){try{if(window.clarity)clarity("event","chat_started");}catch(e){}};}catch(e){}
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   function showAriPop(){
     if(document.querySelector(".aripop-ov"))return;
@@ -526,28 +528,34 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       +"<div class='aripop-face' aria-hidden='true'>👋</div>"
       +"<p class='aripop-name'><span class='aripop-dot'></span>Ari &mdash; a real person, here now</p>"
       +"<p class='aripop-msg'>Hi, I'm Ari, and I'm here for you &mdash; <b>I'm not an AI.</b> If you're serious about getting your work done and willing to put in the work, I'll help you build a space where you can focus and earn. Speak to me. I'm with you.</p>"
-      +"<form class='aripop-form' id='aripopForm'><input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Type your message to Ari…' aria-label='Your message to Ari'><button class='aripop-send' type='submit' aria-label='Send'>➤</button></form>"
+      +"<form class='aripop-form' id='aripopForm'>"
+      +"<input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Type your message (or just tap below)…' aria-label='Your message to Ari'>"
+      +"<div class='aripop-btns'><button class='aripop-wa' type='submit'>💬 WhatsApp</button><button class='aripop-em' id='aripopEm' type='button'>✉️ Email</button></div>"
+      +"</form>"
       +"</div>";
     document.body.appendChild(ov);
     try{if(window.clarity)clarity("event","ari_popup_shown");}catch(e){}
     function close(){ov.classList.remove("in");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);}
     ov.addEventListener("click",function(e){if(e.target===ov)close();});
     ov.querySelector(".aripop-x").addEventListener("click",close);
-    ov.querySelector("#aripopForm").addEventListener("submit",function(e){
-      e.preventDefault();
-      try{if(window.clarity)clarity("event","ari_popup_reply");}catch(e){}
+    var DEFAULTMSG="Hi Ari, I need help staying focused and getting my work done. Can you help me?";
+    function go(channel){
+      try{if(window.clarity)clarity("event",channel==="wa"?"ari_popup_wa":"ari_popup_email");}catch(e){}
       var inp=ov.querySelector("#aripopInput");
       var txt=(inp.value||"").replace(/^\s+|\s+$/g,"");
-      if(!txt){inp.focus();return;}
-      try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen reply: "+txt.slice(0,60));fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}
-      try{window.open("https://wa.me/972535238183?text="+encodeURIComponent(txt),"_blank");}catch(e){}
+      var msg=txt||DEFAULTMSG;
+      try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen lead: "+msg.slice(0,60));fd.append("message",msg);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}
+      if(channel==="wa"){try{window.open("https://wa.me/972535238183?text="+encodeURIComponent(msg),"_blank");}catch(e){}}
+      else{try{window.location.href="mailto:ablevy96@gmail.com?subject="+encodeURIComponent("SafeScreen — I need help")+"&body="+encodeURIComponent(msg);}catch(e){}}
       var card=ov.querySelector(".aripop");
       card.innerHTML="<button class='aripop-x' type='button' aria-label='Close'>&times;</button>"
         +"<div class='aripop-face' aria-hidden='true'>👋</div>"
         +"<p class='aripop-name'><span class='aripop-dot'></span>Ari &mdash; a real person, here now</p>"
-        +"<p class='aripop-msg'>Opening WhatsApp now — just tap send, and your message comes straight to me. I'll reply personally, very soon.</p>";
+        +"<p class='aripop-msg'>"+(channel==="wa"?"Opening WhatsApp now — just tap send, and your message comes straight to me.":"Opening your email now — just tap send, and it comes straight to me.")+" I'll reply personally, very soon.</p>";
       card.querySelector(".aripop-x").addEventListener("click",close);
-    });
+    }
+    ov.querySelector("#aripopForm").addEventListener("submit",function(e){e.preventDefault();go("wa");});
+    ov.querySelector("#aripopEm").addEventListener("click",function(){go("email");});
     requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("in");});});
   }
   if(reduce){h.textContent=full;showAll();return;}
@@ -581,18 +589,5 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
   setTimeout(step,430);
 })();
 </script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b1e90d902d05343c2c478a0/1k9nmbl2r';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
 </body>
 </html>
