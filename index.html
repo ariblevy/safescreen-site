@@ -230,6 +230,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   .aripop-ov.in .aripop{transform:none}
   .aripop-face{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 18px rgba(12,122,82,.4)}
   .aripop-name{font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 12px;text-transform:uppercase}
+  .aripop-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:7px;vertical-align:middle;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:aripulse 1.7s ease-out infinite}
+  @keyframes aripulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   .aripop-msg{font-size:18px;line-height:1.55;margin:0 0 22px}
   .aripop-msg b{color:var(--accent)}
   .aripop-form{display:flex;gap:8px;margin-top:2px}
@@ -252,12 +254,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <h1 id="typeline" data-type="You're done with porn — and this time, it's gone for good.">You're done with porn — and this time, it's gone for good.</h1>
     <p class="lead reveal">You've tried blockers before and found the way around them. Not this one: a real person sets it up, holds the only key, and closes the VPN and proxy tricks too — so once it's on, there's no off-switch you control and nothing you can quietly undo.</p>
     <p class="reveal" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ We lock it down on your devices — or your money back</p>
-    <p class="reveal" style="margin:0 0 20px;font-size:17px;color:var(--ink)"><b>Talking is free</b> — private, no name needed, no commitment. You only pay if you decide to set it up (from $19/mo + $99 setup, cancel anytime).</p>
+    <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$19/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
     <div class="hero-cta reveal">
-      <a href="#start" class="btn" onclick="try{if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();return false;}}catch(e){}">Talk to Ari — free &amp; private</a>
+      <a href="#start" class="btn">Get started — talk to a real person</a>
       <a class="btn alt" href="https://wa.me/972535238183?text=Hi%2C%20I%27d%20like%20some%20help%20securing%20my%20devices." target="_blank" rel="noopener">Or just message us on WhatsApp</a>
     </div>
-    <p class="reveal" style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. It's free and private to reach out — no name needed, no pressure.</p>
+    <p class="reveal" style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">A real person — not a bot — reads every message and gets back to you personally, usually the same day. Reach out now and we can often have you set up today.</p>
     <div class="trust reveal">
       <span>Every device</span>
       <span>Any network</span>
@@ -660,9 +662,9 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
     ov.innerHTML="<div class='aripop' role='dialog' aria-modal='true' aria-label='A message from Ari'>"
       +"<button class='aripop-x' type='button' aria-label='Close'>&times;</button>"
       +"<div class='aripop-face' aria-hidden='true'>👋</div>"
-      +"<p class='aripop-name'>Ari &mdash; a real person</p>"
+      +"<p class='aripop-name'><span class='aripop-dot'></span>Ari &mdash; a real person, here now</p>"
       +"<p class='aripop-msg'>Hi, I'm Ari, and I'm here for you &mdash; <b>I'm not an AI.</b> If you're serious about this and willing to sacrifice for it, I'll help you stop it for good. Speak to me. I'm with you.</p>"
-      +"<form class='aripop-form' id='aripopForm'><input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Message Ari — free and private' aria-label='Your message to Ari'><button class='aripop-send' type='submit' aria-label='Send'>➤</button></form>"
+      +"<form class='aripop-form' id='aripopForm'><input class='aripop-input' id='aripopInput' type='text' autocomplete='off' placeholder='Type your message to Ari…' aria-label='Your message to Ari'><button class='aripop-send' type='submit' aria-label='Send'>➤</button></form>"
       +"</div>";
     document.body.appendChild(ov);
     try{if(window.clarity)clarity("event","ari_popup_shown");}catch(e){}
@@ -674,9 +676,14 @@ var STRIPE = { shield: "https://buy.stripe.com/dRm7sMdVLdKp7LkdQk0Ny00", sealed:
       try{if(window.clarity)clarity("event","ari_popup_reply");}catch(e){}
       var inp=ov.querySelector("#aripopInput");
       var txt=(inp.value||"").replace(/^\s+|\s+$/g,"");
-      if(txt){try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen reply: "+txt.slice(0,60));fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}}
-      try{if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();if(txt)setTimeout(function(){try{Tawk_API.setChatInputMessage(txt);}catch(e){}},600);}}catch(e){}
-      close();
+      if(!txt){inp.focus();return;}
+      try{var fd=new FormData();fd.append("access_key","43de274f-3d6c-4a56-be47-19f77c6a3af1");fd.append("subject","💬 SafeScreen reply: "+txt.slice(0,60));fd.append("message",txt);fd.append("from_page",location.href);fetch("https://api.web3forms.com/submit",{method:"POST",body:fd});}catch(e){}
+      var card=ov.querySelector(".aripop");
+      card.innerHTML="<button class='aripop-x' type='button' aria-label='Close'>&times;</button>"
+        +"<div class='aripop-face' aria-hidden='true'>👋</div>"
+        +"<p class='aripop-name'><span class='aripop-dot'></span>Ari &mdash; a real person, here now</p>"
+        +"<p class='aripop-msg'>Got it — I just received your message, and I'll get back to you personally, very soon. You're not doing this alone.</p>";
+      card.querySelector(".aripop-x").addEventListener("click",close);
     });
     requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("in");});});
   }
