@@ -168,7 +168,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <div class="wrap">
     <p class="eyebrow reveal">Focus · Private · One tech person, with you till you get there</p>
     <h1 id="typeline" data-type="You're done getting pulled away — this time, for good.">You're done getting pulled away — this time, for good.</h1>
-    <p class="lead reveal">You've tried blocking apps before and slipped past them. Not this one. It's just me — Ari, one tech person, not a company. I work with you to build a space you can focus in, lock porn and distractions off every device myself, and hold the only key — so once it's on, there's no off-switch you control. I close the VPN and proxy workarounds too, and I stay with you, keeping that setup safe, until you're actually focused and getting your work done.</p>
+    <p class="lead reveal">You've tried blocking apps before and slipped past them. <b>Not this one.</b> It's just me — Ari, one tech person, not a company.</p>
+    <ul class="reveal" style="list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;text-align:left;max-width:480px;font-size:16px;line-height:1.5">
+      <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent);font-weight:700">✓</span><span>I build a space you can focus in and <b>lock porn and distractions off every device</b> myself.</span></li>
+      <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent);font-weight:700">✓</span><span>I hold the only key — <b>no off-switch you control</b>. VPN and proxy workarounds closed too.</span></li>
+      <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent);font-weight:700">✓</span><span>I stay with you, keeping that setup safe, <b>until you're actually focused and getting your work done</b>.</span></li>
+    </ul>
     <p class="reveal" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ I set it up on your devices myself — or your money back</p>
     <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600">From <b>$3.99/month</b> + <b>$99</b> one-time setup · no contract, cancel anytime</p>
     <div class="hero-cta reveal">
@@ -533,6 +538,7 @@ var STRIPE = { shield: "", sealed: "" };
   function showAll(){Array.prototype.forEach.call(reveals,function(el,i){setTimeout(function(){el.classList.add("in");},120+i*110);});}
   function showAriPop(){
     if(document.querySelector(".aripop-ov"))return;
+    try{var _seen=localStorage.getItem("ssAriSeen");if(_seen&&(Date.now()-(+_seen))<3*24*3600*1000)return;}catch(e){}
     var ov=document.createElement("div");
     ov.className="aripop-ov";
     ov.innerHTML="<div class='aripop' role='dialog' aria-modal='true' aria-label='A message from Ari'>"
@@ -549,6 +555,7 @@ var STRIPE = { shield: "", sealed: "" };
       +"</div>";
     document.body.appendChild(ov);
     try{if(window.clarity)clarity("event","ari_popup_shown");}catch(e){}
+    try{localStorage.setItem("ssAriSeen",Date.now());}catch(e){}
     function close(){ov.classList.remove("in");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);}
     ov.addEventListener("click",function(e){if(e.target===ov)close();});
     ov.querySelector(".aripop-x").addEventListener("click",close);
@@ -586,6 +593,16 @@ var STRIPE = { shield: "", sealed: "" };
     if(inpEl)inpEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();syncHrefs();var wa=ov.querySelector("#aripopWa");if(wa)wa.click();}});
     requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("in");});});
   }
+  function armAriPop(){
+    var fired=false;
+    function fire(){if(fired)return;fired=true;cleanup();showAriPop();}
+    function onScroll(){var se=(window.pageYOffset||document.documentElement.scrollTop||0);var mh=(document.documentElement.scrollHeight-window.innerHeight);if(mh>0&&(se/mh)>=0.45)fire();}
+    function onExit(e){if((e.clientY||0)<=0)fire();}
+    function cleanup(){window.removeEventListener("scroll",onScroll);document.removeEventListener("mouseout",onExit);}
+    window.addEventListener("scroll",onScroll,{passive:true});
+    document.addEventListener("mouseout",onExit);
+    setTimeout(fire,30000);
+  }
   if(reduce){h.textContent=full;showAll();return;}
   h.textContent="";
   var shown=document.createElement("span");
@@ -607,7 +624,7 @@ var STRIPE = { shield: "", sealed: "" };
     return d;
   }
   function step(){
-    if(idx>=full.length){caret.classList.add("gone");showAll();setTimeout(showAriPop,650);return;}
+    if(idx>=full.length){caret.classList.add("gone");showAll();armAriPop();return;}
     var ch=full.charAt(idx);
     shown.textContent+=ch;
     pending.textContent=full.slice(idx+1);
