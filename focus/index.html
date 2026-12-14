@@ -389,7 +389,8 @@ var STRIPE = { shield: "", sealed: "" };
       "Email: " + ((f.get("email") || "").toString().trim() || "-"),
       "Plan: " + ((f.get("plan") || "").toString().trim() || "-"),
       "Devices: " + ((f.get("devices") || "").toString().trim() || "-"),
-      "Note: " + ((f.get("note") || "").toString().trim() || "-")
+      "Note: " + ((f.get("note") || "").toString().trim() || "-"),
+      "Source: " + location.href
     ].join("\n");
     if (FORM_ENDPOINT) {
       try {
@@ -403,7 +404,8 @@ var STRIPE = { shield: "", sealed: "" };
             email: (f.get("email") || "").toString().trim(),
             plan: (f.get("plan") || "").toString().trim(),
             devices: (f.get("devices") || "").toString().trim(),
-            note: (f.get("note") || "").toString().trim()
+            note: (f.get("note") || "").toString().trim(),
+            from_page: location.href
           })
         });
       } catch (e) {}
