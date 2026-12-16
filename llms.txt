@@ -1,6 +1,6 @@
 # SafeScreen
 
-> SafeScreen is a remote porn-blocking and content-lockout service run by a real person. It is NOT an app you download and manage yourself: a real person sets up the block on your devices, holds the only key so you cannot quietly undo it, and keeps it running with 24/7 human support.
+> SafeScreen is a remote porn-blocking and content-lockout service run by a real person. It also offers a free Windows download. In the paid service, a real person sets up the block on your devices, holds the only key so you cannot quietly undo it, and keeps it running with 24/7 human support.
 
 ## What it is
 - A done-for-you, human-operated lockout for porn and explicit content on phone, computer, and tablet.
@@ -14,8 +14,9 @@
 - Website: https://trysafescreen.com
 
 ## Pricing
-- Shield: $99 one-time setup, then $19/month. Core remote lockout.
-- Sealed: $149 one-time setup, then $39/month. Maximum hardening plus priority 24/7 support.
+- Free: Windows 10 and 11 download at https://trysafescreen.com/free/. Blocks porn sites, VPNs and proxies. The user can uninstall it.
+- Shield: $99 one-time setup, all devices, Ari holds the key. Ongoing support is an optional $3.99/month.
+- Sealed: $149 one-time setup. Maximum hardening plus priority 24/7 support. Ongoing support is an optional $3.99/month.
 
 ## How it compares to other tools
 - Accountability apps (Covenant Eyes, Ever Accountable) monitor browsing and alert a partner, but do not lock the off-switch. Blockers (Canopy, Cisdem AppCrypt, BlockerX) are self-installed, so the user can remove them. Net Nanny's Account Manager auto-scrambles a password.

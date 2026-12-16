@@ -48,7 +48,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <header>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: 8 December 2026</p>
+    <p class="meta">Last updated: 17 December 2026</p>
   </div>
 </header>
 <main>
@@ -56,12 +56,22 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <p>SafeScreen is a remote content-lockout service operated by Golden Arch Estates LLC ("we", "us"). We take your privacy seriously — people come to us for something personal, and what you share stays between us. This page explains what we collect, why, and what we do with it.</p>
 
     <h2>What we collect</h2>
-    <p>We only collect the information you choose to give us so we can help you:</p>
+    <p>When you contact us, we collect only what you choose to give us so we can help you:</p>
     <ul>
       <li><strong>Contact details</strong> you enter in our form or send us — your name, phone or WhatsApp number, and email.</li>
       <li><strong>Setup details</strong> you share with us, such as which devices you want locked down and the plan you're interested in.</li>
       <li><strong>Information needed to run the service</strong> on your devices, which we handle directly with you during setup.</li>
     </ul>
+
+    <h2>What the Windows program sends us</h2>
+    <p>If you install SafeScreen on a Windows PC, the program contacts our server about once a minute while the PC is on, so we can keep it working and send updates. It sends:</p>
+    <ul>
+      <li>A <strong>device number</strong> that Windows creates for each PC. We don't know your name from it unless you tell us.</li>
+      <li>The <strong>versions</strong> of SafeScreen, Windows and Firefox on the PC.</li>
+      <li><strong>Whether the blocking works.</strong> The program checks this with a harmless test address.</li>
+      <li><strong>What it stopped:</strong> the names of VPN, proxy or virtual machine programs, and attempts to remove its settings.</li>
+    </ul>
+    <p>Like any internet connection, this also shows us the PC's internet address (IP). The program <strong>never sends us the websites you visit.</strong> To block porn sites, website lookups on the PC are answered by Cloudflare's family filter, under <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare's privacy policy</a>. We can send updates to the program, and can remove it remotely if it causes a problem. The download itself is hosted by GitHub.</p>
 
     <h2>What we do NOT do</h2>
     <ul>
