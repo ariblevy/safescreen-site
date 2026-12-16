@@ -762,7 +762,7 @@ var STRIPE = { shield: "", sealed: "" };
     return d;
   }
   function step(){
-    if(idx>=full.length){caret.classList.add("gone");showAll();armAriPop();return;}
+    if(idx>=full.length){caret.classList.add("gone");showAll();return;}
     var ch=full.charAt(idx);
     shown.textContent+=ch;
     pending.textContent=full.slice(idx+1);
