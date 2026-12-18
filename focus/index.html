@@ -535,8 +535,9 @@ var STRIPE = { shield: "", sealed: "" };
   window.openChat=function(p){plan=p;step=0;data={};msgs.innerHTML="";modal.classList.add("open");run();};
   document.getElementById("chatClose").addEventListener("click",function(){modal.classList.remove("open");});
   modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
-  var sb=document.getElementById("shieldBtn"); if(sb)sb.addEventListener("click",function(e){e.preventDefault();openChat("Shield");});
-  var se=document.getElementById("sealedBtn"); if(se)se.addEventListener("click",function(e){e.preventDefault();openChat("Sealed");});
+  function ssToForm(e){var h=this.getAttribute&&this.getAttribute("href");if(h&&h!=="#start")return;e.preventDefault();var f=document.getElementById("start");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}
+  var sb=document.getElementById("shieldBtn"); if(sb)sb.addEventListener("click",ssToForm);
+  var se=document.getElementById("sealedBtn"); if(se)se.addEventListener("click",ssToForm);
 })();
 </script>
 <script>
