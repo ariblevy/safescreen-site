@@ -754,7 +754,7 @@ var STRIPE = { shield: "", sealed: "" };
   }
   function armAriPop(){
     var fired=false;
-    function fire(){if(fired)return;fired=true;cleanup();showAriPop();}
+    function fire(){if(fired)return;fired=true;cleanup();try{var _s=localStorage.getItem("ssAriSeen");if(_s&&(Date.now()-(+_s))<3*24*3600*1000)return;localStorage.setItem("ssAriSeen",Date.now());}catch(e){}var f=document.getElementById("start");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}
     function onScroll(){var se=(window.pageYOffset||document.documentElement.scrollTop||0);var mh=(document.documentElement.scrollHeight-window.innerHeight);if(mh>0&&(se/mh)>=0.45)fire();}
     function onExit(e){if((e.clientY||0)<=0)fire();}
     function cleanup(){window.removeEventListener("scroll",onScroll);document.removeEventListener("mouseout",onExit);}
