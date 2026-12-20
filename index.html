@@ -274,7 +274,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600"><b>Free</b> for Windows · <b>$99</b> once to lock it so you can't uninstall it</p>
     <div class="hero-cta reveal">
       <a href="/free/" class="btn">Get it free for Windows</a>
-      <a class="btn alt" href="#get">Get the locked version — $99</a>
+      <a class="btn alt" href="#start">Get the locked version — $99</a>
     </div>
     <p class="reveal" style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">Prefer a real person in it with you — or need your phone locked too? That's me, Ari. Optional $3.99/month, and I reply personally, usually the same day.</p>
     <div class="trust reveal">
@@ -658,7 +658,7 @@ var STRIPE = { locked: "" };
   document.getElementById("chatClose").addEventListener("click",function(){modal.classList.remove("open");});
   modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
   function ssToForm(e){var h=this.getAttribute&&this.getAttribute("href");if(h&&h!=="#start")return;e.preventDefault();var f=document.getElementById("start");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}
-  var gb=document.getElementById("getBtn"); if(gb)gb.addEventListener("click",ssToForm);
+  var ssBtns=document.querySelectorAll('a[href="#start"]'); for(var _i=0;_i<ssBtns.length;_i++)ssBtns[_i].addEventListener("click",ssToForm);
 })();
 </script>
 <script>
