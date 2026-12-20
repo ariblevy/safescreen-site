@@ -213,11 +213,19 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <footer class="foot"><div class="wrap">SafeScreen · Golden Arch Estates LLC · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:ari@goldenarchestates.com">ari@goldenarchestates.com</a></div></footer>
 <script>
 if(!/Windows NT/.test(navigator.userAgent))document.getElementById('notwin').hidden=false;
-document.getElementById('dl').addEventListener('click',function(){
-  try{if(window.clarity)clarity('event','free_download');}catch(e){}
-  try{if(window.gtag)gtag('event','free_download');}catch(e){}
-  try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18620222077/SUMDCMTC0dAdEP2U6K5F'});}catch(e){}
-});
+(function(){
+  var dl=document.getElementById('dl'); if(!dl) return;
+  var busy=false;
+  dl.addEventListener('click',function(e){
+    e.preventDefault();                 // take over, so the one click starts exactly one download
+    try{if(window.clarity)clarity('event','free_download');}catch(_e){}
+    try{if(window.gtag)gtag('event','free_download');}catch(_e){}
+    try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18620222077/SUMDCMTC0dAdEP2U6K5F'});}catch(_e){}
+    if(busy) return; busy=true; setTimeout(function(){busy=false;},2000);  // ignore a stray double-click
+    var f=document.createElement('iframe'); f.style.display='none'; f.src=dl.href; document.body.appendChild(f);
+    setTimeout(function(){try{f.remove();}catch(_e){}},60000);
+  });
+})();
 </script>
 </body>
 </html>
