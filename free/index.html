@@ -222,8 +222,7 @@ if(!/Windows NT/.test(navigator.userAgent))document.getElementById('notwin').hid
     try{if(window.gtag)gtag('event','free_download');}catch(_e){}
     try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18620222077/SUMDCMTC0dAdEP2U6K5F'});}catch(_e){}
     if(busy) return; busy=true; setTimeout(function(){busy=false;},2000);  // ignore a stray double-click
-    var f=document.createElement('iframe'); f.style.display='none'; f.src=dl.href; document.body.appendChild(f);
-    setTimeout(function(){try{f.remove();}catch(_e){}},60000);
+    var a=document.createElement('a'); a.href=dl.href; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
   });
 })();
 </script>
