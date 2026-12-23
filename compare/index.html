@@ -112,6 +112,53 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "zraf72q5bw");
 </script>
+<style>
+/* ===== SafeScreen visual refresh (override layer, loads last) — look only ===== */
+:root{
+  --grad:linear-gradient(135deg,#19b377,#0b724d);
+  --grad-soft:linear-gradient(162deg,#ffffff,#eef6f0);
+  --radius:20px;
+  --shadow:0 1px 2px rgba(17,32,27,.04),0 12px 32px -12px rgba(17,47,33,.14);
+  --shadow-lg:0 34px 80px -34px rgba(9,64,42,.45);
+  --glow:0 14px 34px -10px rgba(22,164,110,.55);
+}
+:root[data-theme="dark"]{ --grad-soft:linear-gradient(162deg,#17221d,#121b16); }
+body{
+  background:
+    radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.14), transparent 60%),
+    radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.09), transparent 56%),
+    linear-gradient(180deg,#f6faf7 0%,#eef5f0 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  body:not([data-theme="light"]){
+    background:
+      radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.17), transparent 60%),
+      radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.13), transparent 56%),
+      linear-gradient(180deg,#0c1512 0%,#0a120e 100%);
+  }
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.17), transparent 60%),
+    radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.13), transparent 56%),
+    linear-gradient(180deg,#0c1512 0%,#0a120e 100%);
+  background-attachment:fixed;
+}
+.btn{
+  background:var(--grad);box-shadow:var(--glow);
+  transition:transform .14s ease,box-shadow .22s ease,filter .2s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 22px 46px -14px rgba(22,164,110,.7);filter:none}
+.btn.alt{background:transparent;box-shadow:none;border:2px solid var(--line);color:var(--accent)}
+.btn.alt:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card{border-radius:var(--radius);background:var(--grad-soft);box-shadow:var(--shadow);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(22,164,110,.4)}
+.card .ic{background:var(--grad);box-shadow:var(--glow)}
+.card .ic svg{stroke:#fff}
+.formcard{box-shadow:var(--shadow-lg)}
+.wafloat{box-shadow:0 12px 30px -8px rgba(37,211,102,.6)}
+</style>
 </head>
 <body>
 <header class="hero">

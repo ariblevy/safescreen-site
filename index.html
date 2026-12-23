@@ -252,6 +252,113 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   .aripop-also{font-size:13px;color:var(--muted);margin:18px 0 10px}
   .aripop-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
 </style>
+<style>
+/* ===================================================================
+   SafeScreen — visual refresh (override layer, loads last so it wins)
+   Pure look-and-feel. No markup hooks, ids, scripts or tracking touched.
+=================================================================== */
+:root{
+  --accent-2:#16a46e;
+  --grad:linear-gradient(135deg,#19b377,#0b724d);
+  --grad-soft:linear-gradient(162deg,#ffffff,#eef6f0);
+  --radius:20px;
+  --shadow:0 1px 2px rgba(17,32,27,.04),0 12px 32px -12px rgba(17,47,33,.14);
+  --shadow-lg:0 34px 80px -34px rgba(9,64,42,.45);
+  --glow:0 14px 34px -10px rgba(22,164,110,.55);
+}
+:root[data-theme="dark"]{ --grad-soft:linear-gradient(162deg,#17221d,#121b16); }
+
+/* Ambient background — soft accent glows over a gentle vertical wash */
+body{
+  background:
+    radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.14), transparent 60%),
+    radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.09), transparent 56%),
+    linear-gradient(180deg,#f6faf7 0%,#eef5f0 100%);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  body:not([data-theme="light"]){
+    background:
+      radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.17), transparent 60%),
+      radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.13), transparent 56%),
+      linear-gradient(180deg,#0c1512 0%,#0a120e 100%);
+  }
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 640px at 88% -10%, rgba(22,164,110,.17), transparent 60%),
+    radial-gradient(860px 560px at -10% 6%, rgba(12,122,82,.13), transparent 56%),
+    linear-gradient(180deg,#0c1512 0%,#0a120e 100%);
+  background-attachment:fixed;
+}
+
+.wrap{max-width:1060px}
+section{padding:90px 0}
+.band{backdrop-filter:saturate(1.05)}
+.lead{line-height:1.55}
+h2{font-size:clamp(28px,4.2vw,42px)}
+
+/* Buttons — gradient fill with a soft glow and a lift on hover */
+.btn{
+  background:var(--grad);
+  box-shadow:var(--glow);
+  padding:16px 30px;letter-spacing:.005em;
+  transition:transform .14s ease,box-shadow .22s ease,filter .2s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 22px 46px -14px rgba(22,164,110,.7);filter:none}
+.btn.alt{background:transparent;box-shadow:none;border:2px solid var(--line);color:var(--accent)}
+.btn.alt:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* Cards — subtle gradient surface, rounder, lift + accent edge on hover */
+.card{
+  border-radius:var(--radius);
+  background:var(--grad-soft);
+  box-shadow:var(--shadow);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(22,164,110,.4)}
+.band .card{background:linear-gradient(162deg,#ffffff,#f1f8f3)}
+:root[data-theme="dark"] .band .card,
+.card .ic{}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--grad);box-shadow:var(--glow)}
+.card .ic svg{stroke:#fff;width:23px;height:23px}
+
+/* Trust chips — frosted */
+.trust span{background:rgba(255,255,255,.72);backdrop-filter:blur(7px);box-shadow:0 2px 10px rgba(17,32,27,.05)}
+:root[data-theme="dark"] .trust span{background:rgba(30,42,36,.6)}
+
+/* Tier cards */
+.tier{border-radius:22px}
+.tier.best{border:0;box-shadow:var(--shadow-lg)}
+.tier.best::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.badge{background:var(--grad);box-shadow:var(--glow)}
+.amt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.amt small{-webkit-text-fill-color:var(--muted)}
+
+/* Forms */
+.formcard{border-radius:24px;box-shadow:var(--shadow-lg)}
+
+/* Floating WhatsApp button — a touch more depth */
+.wafloat{box-shadow:0 12px 30px -8px rgba(37,211,102,.6)}
+
+/* ---- Hero: two-column with an emblem on the right ---- */
+.hero{padding-top:52px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:46px;align-items:center}
+.hero-main{min-width:0}
+.hero-visual{display:flex;align-items:center;justify-content:center;position:relative}
+.hero-visual .emblem{width:100%;max-width:410px;animation:ssfloat 7s ease-in-out infinite}
+@keyframes ssfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-visual{max-width:230px;margin:4px auto 0}
+}
+@media (prefers-reduced-motion:reduce){.hero-visual .emblem{animation:none}}
+</style>
 </head>
 <body>
 
@@ -261,7 +368,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </a>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
     <p class="eyebrow reveal">For Windows · Private · You install it — you just don't hold the off-switch</p>
     <h1 id="typeline" data-type="You're done with porn — and this time, it's gone for good.">You're done with porn — and this time, it's gone for good.</h1>
     <p class="lead reveal">You've tried blockers before and found the way around them. <b>Not this one.</b> You install it yourself in minutes — then you can't take it off.</p>
@@ -282,6 +390,31 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <span>Any network</span>
       <span><b>No off-switch</b> for you</span>
       <span>Real person, <b>optional</b></span>
+    </div>
+    </div><!-- /.hero-main -->
+    <div class="hero-visual reveal" aria-hidden="true">
+      <svg class="emblem" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A locked, protected screen">
+        <defs>
+          <linearGradient id="ssg1" x1="60" y1="60" x2="320" y2="330" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1fc083"/><stop offset="1" stop-color="#0a6b48"/>
+          </linearGradient>
+          <radialGradient id="ssglow" cx="200" cy="180" r="170" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#19b377" stop-opacity=".38"/><stop offset="1" stop-color="#19b377" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="188" r="172" fill="url(#ssglow)"/>
+        <circle cx="200" cy="188" r="150" stroke="#19b377" stroke-opacity=".16" stroke-width="1.5"/>
+        <circle cx="200" cy="188" r="118" stroke="#19b377" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 9"/>
+        <path d="M200 62 L306 106 V196 C306 266 262 306 200 328 C138 306 94 266 94 196 V106 Z" fill="url(#ssg1)"/>
+        <path d="M200 62 L306 106 V196 C306 266 262 306 200 328 C138 306 94 266 94 196 V106 Z" fill="#ffffff" fill-opacity=".07"/>
+        <path d="M181 200 v-16 a19 19 0 0 1 38 0 v16" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <rect x="163" y="198" width="74" height="60" rx="14" fill="#ffffff"/>
+        <circle cx="200" cy="222" r="9" fill="#0a6b48"/>
+        <rect x="196" y="221" width="8" height="21" rx="4" fill="#0a6b48"/>
+        <circle cx="200" cy="30" r="6.5" fill="#19b377"/>
+        <circle cx="356" cy="150" r="5" fill="#19b377" fill-opacity=".75"/>
+        <circle cx="44" cy="210" r="5" fill="#19b377" fill-opacity=".75"/>
+      </svg>
     </div>
   </div>
 </header>
