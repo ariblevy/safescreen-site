@@ -627,14 +627,12 @@ var BIZ = { whatsapp: "972535238183", email: "ablevy96@gmail.com" };
    below, e.g. "https://formspree.io/f/abcwxyz". Leave "" to keep WhatsApp-only. */
 var FORM_ENDPOINT = "https://api.web3forms.com/submit";
 var WEB3_KEY = "43de274f-3d6c-4a56-be47-19f77c6a3af1";
-/* Stripe Payment Link — paste the $3.99/month subscription link to take payment right on the site.
-   Link: https://buy.stripe.com/9B614g2uD6ih19e5Pf5gc00 (company account, "SafeScreen", $3.99/mo).
-   Before pasting it in: set its after-payment redirect to
-   https://safescreen.100-52-100-41.sslip.io/buy/success?session_id={CHECKOUT_SESSION_ID}
-   and add a checkout.session.completed webhook to /v1/stripe/webhook, AND confirm the buy-flow
-   backend is deployed (routes currently 404) + the paid installer is published — otherwise a
-   buyer pays but gets no download. Leave "" until then and the button goes to the contact form. */
-var STRIPE = { locked: "" };
+/* Stripe Payment Link — $3.99/month subscription, takes payment right on the site. LIVE.
+   Link: https://buy.stripe.com/9B614g2uD6ih19e5Pf5gc00 (Golden Arch Estates LLC, "SafeScreen", $3.99/mo).
+   Armed end-to-end: after-payment redirect → /buy/success?session_id={CHECKOUT_SESSION_ID},
+   checkout.session.completed webhook → /v1/stripe/webhook (signing secret set on server),
+   buy-flow backend deployed, paid installer published. Setting locked to "" reverts to the contact form. */
+var STRIPE = { locked: "https://buy.stripe.com/9B614g2uD6ih19e5Pf5gc00" };
 
 (function () {
   var form = document.getElementById("leadForm");
