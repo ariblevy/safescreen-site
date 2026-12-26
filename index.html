@@ -634,11 +634,27 @@ var WEB3_KEY = "43de274f-3d6c-4a56-be47-19f77c6a3af1";
    buy-flow backend deployed, paid installer published. Setting locked to "" reverts to the contact form. */
 var STRIPE = { locked: "https://buy.stripe.com/9B614g2uD6ih19e5Pf5gc00" };
 
+/* Carry the Google click id (gclid) into the Stripe link as client_reference_id,
+   so a paid sale can be tied back to the exact ad via offline conversion import.
+   Prefer the gclid in this page's URL (ad landing); fall back to one stored from
+   an earlier page in the same visit. */
+function ssStripe(){
+  if(!(window.STRIPE&&STRIPE.locked)) return "";
+  var g="";
+  try{
+    var u=new URLSearchParams(location.search);
+    g=u.get("gclid")||u.get("gbraid")||u.get("wbraid")||"";
+    if(g){ try{localStorage.setItem("ss_gclid",g);}catch(e){} }
+    else { try{g=localStorage.getItem("ss_gclid")||"";}catch(e){} }
+  }catch(e){}
+  return g ? STRIPE.locked+(STRIPE.locked.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(g) : STRIPE.locked;
+}
+
 (function () {
   var form = document.getElementById("leadForm");
   var thanks = document.getElementById("thanks");
   var getBtn = document.getElementById("getBtn");
-  if (getBtn && STRIPE.locked) { getBtn.href = STRIPE.locked; getBtn.target = "_blank"; getBtn.rel = "noopener"; }
+  if (getBtn && STRIPE.locked) { getBtn.href = ssStripe(); getBtn.target = "_blank"; getBtn.rel = "noopener"; }
 
   /* AI intake: open the visitor's own Claude/ChatGPT pre-loaded to interview them,
      then hand them a one-tap email to BIZ.email. */
@@ -777,7 +793,7 @@ var STRIPE = { locked: "https://buy.stripe.com/9B614g2uD6ih19e5Pf5gc00" };
   function acts(){
     form.style.display="none";
     try{ if(window.FORM_ENDPOINT&&window.WEB3_KEY){ fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({access_key:WEB3_KEY,subject:"SafeScreen chat lead — "+(data.name||"friend"),name:data.name||"",plan:plan,story:data.story||"",how_long:data.duration||"",devices:data.devices||"",worry:data.concern||""})}); } }catch(e){}
-    var link=(window.STRIPE&&STRIPE.locked)?STRIPE.locked:"#start";
+    var link=(window.ssStripe&&ssStripe())||"#start";
     var wa=(window.BIZ&&BIZ.whatsapp)?BIZ.whatsapp:"";
     var w=document.createElement("div");w.className="cacts";
     var a=document.createElement("a");a.className="prim";a.href=link;a.target="_blank";a.rel="noopener";a.textContent="When you're ready — get the locked version";w.appendChild(a);
