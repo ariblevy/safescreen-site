@@ -221,11 +221,11 @@ h2{font-size:clamp(28px,4.2vw,42px)}
   <div class="wrap hero-grid">
     <div class="hero-main">
     <p class="small" style="margin:0 0 22px"><a href="/">SafeScreen</a></p>
-    <h1>Block porn on your Windows PC. Free.</h1>
+    <h1 id="hl">Block porn on your Windows PC. Free.</h1>
     <p class="lead" style="margin-top:20px">I'm Ari. I built this blocker, and you can have it for nothing. It blocks porn sites in every browser, and closes the VPNs and proxies people use to get around a filter.</p>
     <p class="note" id="notwin" hidden>This download is for Windows PCs. Open <b>trysafescreen.com/free</b> on your PC. For a phone or tablet, <a href="/#start">message me</a> and I'll help you set it up.</p>
     <div class="hero-cta"><a class="btn" id="dl" href="https://get.trysafescreen.com/download/free">Download free for Windows</a></div>
-    <p class="small">Windows 10 or 11, 64-bit · 26 MB · no account, no card · uninstall any time</p>
+    <p class="small" id="dlnote">Windows 10 or 11, 64-bit · 26 MB · no account, no card · uninstall any time</p>
     </div><!-- /.hero-main -->
     <div class="hero-visual" aria-hidden="true">
       <svg class="emblem" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A locked, protected screen">
@@ -271,8 +271,8 @@ h2{font-size:clamp(28px,4.2vw,42px)}
   <div class="wrap">
     <h2>How to install it</h2>
     <div class="grid steps" style="margin-top:26px">
-      <div class="step"><div class="n">1</div><h3>Download and open it</h3><p>Open <b>SafeScreenFree.exe</b> from your downloads. Windows may say it "protected your PC", because this program is new and Windows doesn't know it yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
-      <div class="step"><div class="n">2</div><h3>Click through the setup</h3><p>Windows asks for permission to make changes. Say yes, read the short terms and finish. It takes a minute or two.</p></div>
+      <div class="step"><div class="n">1</div><h3>Download and open it</h3><p id="step1">Open <b>SafeScreenFree.exe</b> from your downloads. Windows may say it "protected your PC", because this program is new and Windows doesn't know it yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
+      <div class="step"><div class="n">2</div><h3>Click through the setup</h3><p id="step2">Windows asks for permission to make changes. Say yes, read the short terms and finish. It takes a minute or two.</p></div>
       <div class="step"><div class="n">3</div><h3>Check that it works</h3><p>Close your browser and open it again. Then go to <b>nudity.testcategory.com</b>. It's a harmless test page with nothing on it, and it shouldn't open.</p></div>
     </div>
   </div>
@@ -282,7 +282,7 @@ h2{font-size:clamp(28px,4.2vw,42px)}
   <div class="wrap faq narrow">
     <h2 style="margin-bottom:22px">Honest answers</h2>
     <details open><summary>Does it block everything?</summary><p>No filter does. It blocks porn websites as a whole. It can't judge single pictures inside ordinary sites, like social media or image search, so some things can still get through there.</p></details>
-    <details><summary>Can I remove it?</summary><p>Yes, any time: Windows Settings, then Apps, then SafeScreen, then Uninstall. Your old settings are put back. If it turned off a Firefox add-on, you may need to install that add-on again.</p></details>
+    <details><summary>Can I remove it?</summary><p id="faqremove">Yes, any time: Windows Settings, then Apps, then SafeScreen, then Uninstall. Your old settings are put back. If it turned off a Firefox add-on, you may need to install that add-on again.</p></details>
     <details><summary>Do you see what I browse?</summary><p>No. The program tells me its version, whether the blocking works, and the names of any VPN or proxy programs it stopped. It never sends me the websites you visit. The <a href="/privacy/">privacy page</a> lists everything.</p></details>
     <details><summary>Why is it free?</summary><p>Because everyone should be able to block this. I make my living from the people who want more: every device set up by hand, and locked so they can't take it off.</p></details>
   </div>
@@ -310,7 +310,23 @@ h2{font-size:clamp(28px,4.2vw,42px)}
 
 <footer class="foot"><div class="wrap">SafeScreen · Golden Arch Estates LLC · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:ari@goldenarchestates.com">ari@goldenarchestates.com</a></div></footer>
 <script>
-if(!/Windows NT/.test(navigator.userAgent))document.getElementById('notwin').hidden=false;
+(function(){
+  var ua=navigator.userAgent||'',plat=navigator.platform||'';
+  var isMac=(/Mac/.test(plat)||/Macintosh|Mac OS X/.test(ua))&&(navigator.maxTouchPoints||0)<=1;
+  if(isMac){
+    var dl=document.getElementById('dl');
+    if(dl){dl.setAttribute('href','https://github.com/ariblevy/safescreen-site/releases/latest/download/SafeScreen.pkg');dl.textContent='Download free for Mac';}
+    document.title='Free porn blocker for Mac — SafeScreen';
+    var set=function(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;};
+    set('hl','Block porn on your Mac. Free.');
+    set('dlnote','macOS 13 or later &middot; SafeScreen.pkg &middot; no account, no card &middot; uninstall any time');
+    set('step1','Open <b>SafeScreen.pkg</b> from your downloads and run it. If macOS says it is from an unidentified developer, open <b>System Settings &rarr; Privacy &amp; Security</b> and choose <b>Open anyway</b>.');
+    set('step2','Follow the installer, then <b>Allow</b> the filter when macOS asks, and type your Mac password. That is what lets it block in every browser. It takes a minute or two.');
+    set('faqremove','Yes, any time. Open the <b>Terminal</b> app and run <b>sudo "/Library/Application Support/SafeScreen/uninstall.sh"</b>, then type your Mac password. It removes SafeScreen and puts your settings back.');
+  }else if(!/Windows NT/.test(ua)){
+    var n=document.getElementById('notwin');if(n)n.hidden=false;
+  }
+})();
 (function(){
   var dl=document.getElementById('dl'); if(!dl) return;
   var busy=false;

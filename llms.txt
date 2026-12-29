@@ -1,6 +1,6 @@
 # SafeScreen
 
-> SafeScreen is a remote porn-blocking and content-lockout service run by a real person. It also offers a free Windows download. In the paid service, a real person sets up the block on your devices, holds the only key so you cannot quietly undo it, and keeps it running with 24/7 human support.
+> SafeScreen is a remote porn-blocking and content-lockout service run by a real person. It also offers a free download for Windows and Mac. In the paid service, a real person sets up the block on your devices, holds the only key so you cannot quietly undo it, and keeps it running with 24/7 human support.
 
 ## What it is
 - A done-for-you, human-operated lockout for porn and explicit content on phone, computer, and tablet.
@@ -14,7 +14,7 @@
 - Website: https://trysafescreen.com
 
 ## Pricing
-- Free: Windows 10 and 11 download at https://trysafescreen.com/free/. Blocks porn sites, VPNs and proxies. The user can uninstall it.
+- Free: download for Windows 10 and 11 and macOS 13+ at https://trysafescreen.com/free/ (the page offers the Mac installer automatically to a Mac visitor). Blocks porn sites, VPNs and proxies. The user can uninstall it.
 - Shield: $99 one-time setup, all devices, Ari holds the key. Ongoing support is an optional $3.99/month.
 - Sealed: $149 one-time setup. Maximum hardening plus priority 24/7 support. Ongoing support is an optional $3.99/month.
 

@@ -259,14 +259,14 @@ h2{font-size:clamp(28px,4.2vw,42px)}
       <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent);font-weight:700">✓</span><span>It holds through updates and new browsers, so your focus setup <b>stays put while you work</b>.</span></li>
     </ul>
     <p class="reveal" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14.5px;padding:8px 15px;border-radius:999px;margin:0 0 16px">✓ Activates itself the moment you buy — or your money back</p>
-    <p class="reveal" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600"><b>Free</b> for Windows · <b>$3.99/month</b> to lock it, with a real person in it with you</p>
+    <p class="reveal" id="hfree" style="margin:0 0 20px;font-size:19px;color:var(--ink);font-weight:600"><b>Free</b> for Windows · <b>$3.99/month</b> to lock it, with a real person in it with you</p>
     <div class="hero-cta reveal">
-      <a href="/focus/free/" class="btn">Get it free for Windows</a>
+      <a href="/focus/free/" class="btn" id="hfreebtn">Get it free for Windows</a>
       <a class="btn alt" href="#start" data-buy>Get the locked version — $3.99/mo</a>
     </div>
     <p class="reveal" style="margin:14px 0 0;font-size:14.5px;color:var(--muted)">Every paid plan comes with me, Ari, a real person in it with you — I reply personally, usually the same day. Need your phone locked too, or not sure which one? <a href="#start">Ask me first</a>.</p>
     <div class="trust reveal">
-      <span>Windows 10 &amp; 11</span>
+      <span id="htrust">Windows 10 &amp; 11</span>
       <span>Any network</span>
       <span><b>No off-switch</b> for you</span>
       <span><b>Real person</b> included</span>
@@ -378,7 +378,7 @@ h2{font-size:clamp(28px,4.2vw,42px)}
         <p class="eyebrow" style="margin:0">Start here</p>
         <h3 class="tname">Free</h3>
         <div class="amt">$0</div>
-        <p class="setup">For Windows 10 and 11. No account, no card.</p>
+        <p class="setup" id="tierfree">For Windows 10 and 11. No account, no card.</p>
         <p class="desc">Download it and porn sites are blocked on your PC in a few minutes, along with the VPNs and proxies people use to get around a filter.</p>
         <ul class="plist">
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Blocks porn sites in every browser</li>
@@ -762,6 +762,31 @@ function ssStripe(){
     setTimeout(step,delayFor(full.charAt(idx)||"",ch));
   }
   setTimeout(step,430);
+})();
+</script>
+<script>
+(function(){
+  var ua=navigator.userAgent||'',plat=navigator.platform||'';
+  var isMac=(/Mac/.test(plat)||/Macintosh|Mac OS X/.test(ua))&&(navigator.maxTouchPoints||0)<=1;
+  if(!isMac) return;
+  function fix(s){return s
+    .replace(/Windows 10 and 11/g,'macOS 13 or later')
+    .replace(/Windows 10 & 11/g,'macOS 13 or later')
+    .replace(/your Windows PC/g,'your Mac')
+    .replace(/For Windows/g,'For Mac')
+    .replace(/for Windows/g,'for Mac');}
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode?n.parentNode.nodeName:'';
+    if(p==='SCRIPT'||p==='STYLE'||p==='NOSCRIPT')return NodeFilter.FILTER_REJECT;
+    return /Windows/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;
+  }});
+  var nodes=[],x;while(x=w.nextNode())nodes.push(x);
+  for(var i=0;i<nodes.length;i++)nodes[i].nodeValue=fix(nodes[i].nodeValue);
+  document.title=fix(document.title);
+  // No self-serve Mac buy yet: send paid clicks to the message-me form on this page (scroll, no reload) with Locked preselected.
+  var paid=document.querySelectorAll('#getBtn, a[data-buy]');
+  for(var j=0;j<paid.length;j++){var b=paid[j];b.setAttribute('href','#start');b.removeAttribute('target');}
+  var ps=document.getElementById('plan');if(ps)ps.value='Locked';
 })();
 </script>
 </body>
